@@ -1,5 +1,13 @@
 import itertools
 import math
+import os
+
+# The example scripts run by test_examples.py call plt.show(). With an
+# interactive backend (e.g. on macOS and Windows, including CI runners) that
+# blocks until the windows are closed, so use the non-interactive Agg backend
+# unless another one is requested explicitly. This has to happen before
+# matplotlib is imported.
+os.environ.setdefault("MPLBACKEND", "Agg")
 
 import numpy as np
 import pytest

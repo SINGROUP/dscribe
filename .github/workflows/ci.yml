@@ -32,6 +32,8 @@ jobs:
   test:
     name: test (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
+    # Fail hanging runs instead of waiting for GitHub's 6 hour limit
+    timeout-minutes: 45
     # Pre-release Python versions are allowed to fail until the scientific
     # stack (numba in particular, needed by sparse) publishes wheels for them.
     continue-on-error: ${{ matrix.experimental }}
@@ -78,6 +80,7 @@ jobs:
   min-deps:
     name: test (minimum dependency versions)
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -99,6 +102,7 @@ jobs:
   sdist:
     name: build and test sdist
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
