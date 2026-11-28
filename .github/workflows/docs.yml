@@ -1,0 +1,84 @@
+name: Docs
+
+# Builds the documentation on every pull request and push as a check. Release
+# tags (vX.Y.Z, but not release candidates) and manual runs with "deploy"
+# checked also publish it to the gh-pages branch, under the folder X.Y.x.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the built docs to GitHub Pages
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      # autodoc imports dscribe, so the package (with its compiled extension)
+      # needs to be installed.
+      - name: Install
+        run: uv sync --group docs --no-editable
+      # TODO: add -W (warnings as errors) once the existing warnings are fixed.
+      - name: Build
+        run: uv run --no-sync sphinx-build -b html docs/src docs/_build/html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-html
+          path: docs/_build/html
+
+  deploy:
+    name: Publish to gh-pages
+    needs: [build]
+    if: >-
+      (startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, 'rc'))
+      || (github.event_name == 'workflow_dispatch' && inputs.deploy)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs-html
+          path: html
+      - name: Copy docs into gh-pages
+        run: python3 scripts/deploy_docs.py --html html --site site
+      - name: Commit and push
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+            exit 0
+          fi
+          git commit -m "Update docs from ${GITHUB_REF_NAME} (${GITHUB_SHA::8})"
+          git push

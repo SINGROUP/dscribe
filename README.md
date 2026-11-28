@@ -1,7 +1,7 @@
-<img src="https://raw.githubusercontent.com/SINGROUP/dscribe/master/logo/dscribe_logo.png" width="400">
+<img src="https://raw.githubusercontent.com/SINGROUP/dscribe/main/logo/dscribe_logo.png" width="400">
 
-![Build status](https://github.com/SINGROUP/dscribe/actions/workflows/actions.yml/badge.svg)
-[![Coverage Status](https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=master)](https://coveralls.io/github/SINGROUP/dscribe?branch=master)
+[![CI](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml/badge.svg)](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=main)](https://coveralls.io/github/SINGROUP/dscribe?branch=main)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 DScribe is a Python package for transforming atomic structures into fixed-size
@@ -31,7 +31,9 @@ samples = [molecule("H2O"), molecule("NO2"), molecule("CO2")]
 
 # Setup descriptors
 cm_desc = CoulombMatrix(n_atoms_max=3, permutation="sorted_l2")
-soap_desc = SOAP(species=["C", "H", "O", "N"], r_cut=5, n_max=8, l_max=6, crossover=True)
+soap_desc = SOAP(
+    species=["C", "H", "O", "N"], r_cut=5, n_max=8, l_max=6, crossover=True
+)
 
 # Create descriptors as numpy arrays or sparse arrays
 water = samples[0]

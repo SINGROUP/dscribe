@@ -33,15 +33,15 @@ class DescriptorGlobal : public Descriptor {
         /**
          * @brief Version of 'create' that automatically extends the system
          * based on PBC and calculates celllist.
-         * 
-         * @param out 
-         * @param positions 
-         * @param atomic_numbers 
-         * @param cell 
-         * @param pbc 
+         *
+         * @param out
+         * @param positions
+         * @param atomic_numbers
+         * @param cell
+         * @param pbc
          */
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> cell,
@@ -52,13 +52,13 @@ class DescriptorGlobal : public Descriptor {
 
         /**
          * @brief Version of 'create' that automatically calculates celllist.
-         * 
-         * @param out 
-         * @param positions 
-         * @param atomic_numbers 
+         *
+         * @param out
+         * @param positions
+         * @param atomic_numbers
          */
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             System &system,
             bool return_descriptor,
             bool return_derivatives
@@ -66,14 +66,14 @@ class DescriptorGlobal : public Descriptor {
 
         /**
          * @brief Pure virtual function for calculating the feature vectors.
-         * 
-         * @param out 
-         * @param positions 
-         * @param atomic_numbers 
-         * @param cell_list 
+         *
+         * @param out
+         * @param positions
+         * @param atomic_numbers
+         * @param cell_list
          */
         virtual void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             System &system,
             CellList cell_list,
             bool return_descriptor,

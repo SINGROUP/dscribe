@@ -35,7 +35,7 @@ class DescriptorLocal : public Descriptor {
          * PBC and calculate celllist.
          */
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> cell,
@@ -43,7 +43,7 @@ class DescriptorLocal : public Descriptor {
             py::array_t<double> centers
         );
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> cell,
@@ -56,13 +56,13 @@ class DescriptorLocal : public Descriptor {
          * celllist.
          */
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> centers
         );
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<int> centers
@@ -72,14 +72,14 @@ class DescriptorLocal : public Descriptor {
          * Pure virtual function for calculating the feature vectors.
          */
         virtual void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> centers,
             CellList cell_list
         ) = 0;
         virtual void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<int> centers,
@@ -103,8 +103,8 @@ class DescriptorLocal : public Descriptor {
         * @param return_descriptor Determines whether descriptors are calculated or not.
         */
         void derivatives_numerical(
-            py::array_t<double> derivatives, 
-            py::array_t<double> descriptor, 
+            py::array_t<double> derivatives,
+            py::array_t<double> descriptor,
             py::array_t<double> positions,
             py::array_t<int> atomic_numbers,
             py::array_t<double> cell,

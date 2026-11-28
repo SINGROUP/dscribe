@@ -6,33 +6,61 @@ implementation to DScribe:
 
     1. Contact the authors to discuss your idea for a new descriptor
        implementation.
-    2. Read the code style guideline (below).
+    2. Read the code style guideline and the development setup (below).
     3. Fork the repository and do all modifications within it.
     4. Implement the descriptor as a class within a new module in
-       *dsribe/descriptors/*. The descriptor class should inherit from the
+       *dscribe/descriptors/*. The descriptor class should inherit from the
        :class:`.DescriptorGlobal` or :class:`.DescriptorLocal` class.
-    5. Create new test module for the descriptor in *dscribe/tests/*.
-       `pytest <https://docs.pytest.org/>`_ is used as the testing framework and
-       several test utilities can be found in
-       *dscribe/tests/conftest.py*. Ensure that your new tests and the existing
-       tests run succesfully. You can run the tests by first installing the
-       developer dependencies by running :code:`pip install -r
-       dscribe/devrequirements.txt`, and then running :code:`pytest tests` from the
-       repository root folder.
-    6. Create tutorial for the descriptor in *dscribe/docs/src/tutorials*.
+    5. Create new test module for the descriptor in *tests/*. `pytest
+       <https://docs.pytest.org/>`_ is used as the testing framework and
+       several test utilities can be found in *tests/conftest.py*. Ensure that
+       your new tests and the existing tests run successfully (see below).
+    6. Create tutorial for the descriptor in *docs/src/tutorials*.
        Follow the structure of the existing tutorials.
     7. Create a pull request in GitHub.
 
+Development setup
+-----------------
+The development environment is managed with `uv
+<https://docs.astral.sh/uv/>`_. After cloning the repository, fetch the Eigen
+submodule and create an environment with all the development dependencies:
+
+.. code-block:: sh
+
+    git submodule update --init
+    uv sync --group dev
+
+This compiles the C++ extension and installs the package in editable mode.
+Changes to the Python code are picked up automatically, but after modifying the
+C++ code in *dscribe/ext* you need to rebuild it with :code:`uv sync --reinstall-package dscribe`.
+
+Common tasks:
+
+.. code-block:: sh
+
+    uv run pytest       # Run the tests
+    uv run ruff check   # Lint
+    uv run ruff format  # Format
+    uv run sphinx-build -b html docs/src docs/_build/html  # Build the docs
+
+Note that the tests should be started with :code:`pytest`, not
+:code:`python -m pytest`, so that the installed package (with its compiled
+extension) is imported instead of the source folder.
+
 Code style guideline
 --------------------
-  - We follow the `Black code style
-    <https://black.readthedocs.io/en/stable/?badge=stable>`_,
-    which is PEP 8 compliant. The good thing about Black is that you can
-    simply run the autoformatter to ensure that you fullfill the code style.
-    Before committing (or using pre-commit hooks), you should simply run the
-    automatic formatting. Any unformatted code will be caught by the style
-    checks in CI.
+  - Code is formatted and linted with `ruff <https://docs.astral.sh/ruff/>`_
+    (formatting is compatible with the Black code style). Run
+    :code:`uv run ruff format` and :code:`uv run ruff check` before
+    committing; the same checks run in CI on every pull request.
   - Classes and functions should be documented by following the `Google style guide
     <http://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings>`_
     that can be interpreted by the `sphinx Napoleon-extension
     <https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html>`_
+
+Releases
+--------
+Releases are made by bumping the version in *pyproject.toml*, adding an entry
+to *docs/src/changelog.rst*, and pushing a tag of the form :code:`vX.Y.Z`. The
+tag triggers GitHub Actions that build the source distribution and wheels,
+publish them to PyPI and update the documentation.

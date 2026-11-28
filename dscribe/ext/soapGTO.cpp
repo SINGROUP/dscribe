@@ -27,7 +27,7 @@ limitations under the License.
 
 #define PI2 9.86960440108936
 #define PI 3.141592653589793238
-#define PI3 31.00627668029982 
+#define PI3 31.00627668029982
 #define PIHalf 1.57079632679490
 //===========================================================
 inline int getCrosNumD(int n)
@@ -95,12 +95,12 @@ void getAlphaBetaD(double* aOa, double* bOa, double* alphas, double* betas, int 
     for (int k = 0; k < Ns; k++) {
       oneO1alpha = 1.0/(1.0 + oOeta*alphas[myL*Ns + k]);
       oneO1alphaSqrt = sqrt(oneO1alpha);
-      aOa[myL*Ns + k] = -alphas[myL*Ns + k]*oneO1alpha; 
+      aOa[myL*Ns + k] = -alphas[myL*Ns + k]*oneO1alpha;
       oneO1alpha2 = pow(oneO1alpha, myL+1);
       oneO1alphaSqrtX = oneO1alphaSqrt*oneO1alpha2;
       for (int n = 0; n < Ns; n++) {
         bOa[myL*NsNs + n*Ns + k] = oOeta3O2*betas[myL*NsNs + n*Ns + k]*oneO1alphaSqrtX;
-      } 
+      }
     }
   }
 }
@@ -539,7 +539,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
         prCofDZ[totalAN*94+i] = 3.1773176489547*x8[i] - 88.9648941707315*x6[i]*y2[i] + 222.412235426829*x4[i]*y4[i] - 88.9648941707315*x2[i]*y6[i] + 3.1773176489547*y8[i];
         prCofDZ[totalAN*95+i] = 0;
         }
-    if (lMax > 9){ 
+    if (lMax > 9){
         preCoef[totalAN*96+i] = 1.53479023644398*x[i]*y[i]*(5.0*x8[i] - 60.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 60.0*x2[i]*y6[i] + 5.0*y8[i]);
         preCoef[totalAN*97+i] = 3.43189529989171*y[i]*z[i]*(9.0*x8[i] - 84.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 36.0*x2[i]*y6[i] + y8[i]);
         preCoef[totalAN*98+i] = -4.45381546176335*x[i]*y[i]*(x2[i] + y2[i] - 18.0*z2[i])*(x6[i] - 7.0*x4[i]*y2[i] + 7.0*x2[i]*y4[i] - y6[i]);
@@ -629,7 +629,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
         prCofDZ[totalAN*115+i] = 3.43189529989171*x[i]*(x8[i] - 36.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 84.0*x2[i]*y6[i] + 9.0*y8[i]);
         prCofDZ[totalAN*116+i] = 0;
         }
-    if (lMax > 10){ 
+    if (lMax > 10){
       preCoef[totalAN*117+i] = 0.784642105787197*y[i]*(11.0*x10[i] - 165.0*x8[i]*y2[i] + 462.0*x6[i]*y4[i] - 330.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - y10[i]);
       preCoef[totalAN*118+i] = 7.36059539761062*x[i]*y[i]*z[i]*(5.0*x8[i] - 60.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 60.0*x2[i]*y6[i] + 5.0*y8[i]);
       preCoef[totalAN*119+i] = -0.567882263783437*y[i]*(x2[i] + y2[i] - 20.0*z2[i])*(9.0*x8[i] - 84.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 36.0*x2[i]*y6[i] + y8[i]);
@@ -727,7 +727,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*138+i] = 3.68029769880531*x10[i] - 165.613396446239*x8[i]*y2[i] + 772.862516749115*x6[i]*y4[i] - 772.862516749115*x4[i]*y6[i] + 165.613396446239*x2[i]*y8[i] - 3.68029769880531*y10[i];
       prCofDZ[totalAN*139+i] = 0;
         }
-    if (lMax > 11){ 
+    if (lMax > 11){
       preCoef[totalAN*140+i] = 3.20328798313589*x[i]*y[i]*(3.0*x10[i] - 55.0*x8[i]*y2[i] + 198.0*x6[i]*y4[i] - 198.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - 3.0*y10[i]);
       preCoef[totalAN*141+i] = 3.92321052893598*y[i]*z[i]*(11.0*x10[i] - 165.0*x8[i]*y2[i] + 462.0*x6[i]*y4[i] - 330.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - y10[i]);
       preCoef[totalAN*142+i] = -1.15689166958762*x[i]*y[i]*(x2[i] + y2[i] - 22.0*z2[i])*(5.0*x8[i] - 60.0*x6[i]*y2[i] + 126.0*x4[i]*y4[i] - 60.0*x2[i]*y6[i] + 5.0*y8[i]);
@@ -833,7 +833,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*163+i] = 3.92321052893598*x[i]*(x10[i] - 55.0*x8[i]*y2[i] + 330.0*x6[i]*y4[i] - 462.0*x4[i]*y6[i] + 165.0*x2[i]*y8[i] - 11.0*y10[i]);
       prCofDZ[totalAN*164+i] = 0;
         }
-    if (lMax > 12){ 
+    if (lMax > 12){
       preCoef[totalAN*165+i] = 0.816077118837628*y[i]*(13.0*x12[i] - 286.0*x10[i]*y2[i] + 1287.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 715.0*x4[i]*y8[i] - 78.0*x2[i]*y10[i] + y12[i]);
       preCoef[totalAN*166+i] = 16.6447726141986*x[i]*y[i]*z[i]*(3.0*x10[i] - 55.0*x8[i]*y2[i] + 198.0*x6[i]*y4[i] - 198.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - 3.0*y10[i]);
       preCoef[totalAN*167+i] = -0.588481579340398*y[i]*(x2[i] + y2[i] - 24.0*z2[i])*(11.0*x10[i] - 165.0*x8[i]*y2[i] + 462.0*x6[i]*y4[i] - 330.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - y10[i]);
@@ -947,7 +947,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*190+i] = 4.16119315354964*x12[i] - 274.638748134277*x10[i]*y2[i] + 2059.79061100707*x8[i]*y4[i] - 3844.94247387987*x6[i]*y6[i] + 2059.79061100707*x4[i]*y8[i] - 274.638748134277*x2[i]*y10[i] + 4.16119315354964*y12[i];
       prCofDZ[totalAN*191+i] = 0;
         }
-    if (lMax > 13){ 
+    if (lMax > 13){
       preCoef[totalAN*192+i] = 1.66104416612905*x[i]*y[i]*(7.0*x12[i] - 182.0*x10[i]*y2[i] + 1001.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 1001.0*x4[i]*y8[i] - 182.0*x2[i]*y10[i] + 7.0*y12[i]);
       preCoef[totalAN*193+i] = 4.39470978027212*y[i]*z[i]*(13.0*x12[i] - 286.0*x10[i]*y2[i] + 1287.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 715.0*x4[i]*y8[i] - 78.0*x2[i]*y10[i] + y12[i]);
       preCoef[totalAN*194+i] = -2.39217700650788*x[i]*y[i]*(x2[i] + y2[i] - 26.0*z2[i])*(3.0*x10[i] - 55.0*x8[i]*y2[i] + 198.0*x6[i]*y4[i] - 198.0*x4[i]*y6[i] + 55.0*x2[i]*y8[i] - 3.0*y10[i]);
@@ -1069,7 +1069,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*219+i] = 4.39470978027212*x[i]*(x12[i] - 78.0*x10[i]*y2[i] + 715.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 1287.0*x4[i]*y8[i] - 286.0*x2[i]*y10[i] + 13.0*y12[i]);
       prCofDZ[totalAN*220+i] = 0;
         }
-    if (lMax > 14){ 
+    if (lMax > 14){
       preCoef[totalAN*221+i] = 0.844250650857373*y[i]*(15.0*x14[i] - 455.0*x12[i]*y2[i] + 3003.0*x10[i]*y4[i] - 6435.0*x8[i]*y6[i] + 5005.0*x6[i]*y8[i] - 1365.0*x4[i]*y10[i] + 105.0*x2[i]*y12[i] - y14[i]);
       preCoef[totalAN*222+i] = 9.24830251326002*x[i]*y[i]*z[i]*(7.0*x12[i] - 182.0*x10[i]*y2[i] + 1001.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 1001.0*x4[i]*y8[i] - 182.0*x2[i]*y10[i] + 7.0*y12[i]);
       preCoef[totalAN*223+i] = -0.60718080651189*y[i]*(x2[i] + y2[i] - 28.0*z2[i])*(13.0*x12[i] - 286.0*x10[i]*y2[i] + 1287.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 715.0*x4[i]*y8[i] - 78.0*x2[i]*y10[i] + y12[i]);
@@ -1199,7 +1199,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*250+i] = 4.62415125663001*x14[i] - 420.797764353331*x12[i]*y2[i] + 4628.77540788664*x10[i]*y4[i] - 13886.3262236599*x8[i]*y6[i] + 13886.3262236599*x6[i]*y8[i] - 4628.77540788664*x4[i]*y10[i] + 420.797764353331*x2[i]*y12[i] - 4.62415125663001*y14[i];
       prCofDZ[totalAN*251+i] = 0;
         }
-    if (lMax > 15){ 
+    if (lMax > 15){
       preCoef[totalAN*252+i] = 13.7174494214084*x[i]*y[i]*(x14[i] - 35.0*x12[i]*y2[i] + 273.0*x10[i]*y4[i] - 715.0*x8[i]*y6[i] + 715.0*x6[i]*y8[i] - 273.0*x4[i]*y10[i] + 35.0*x2[i]*y12[i] - y14[i]);
       preCoef[totalAN*253+i] = 4.84985075323068*y[i]*z[i]*(15.0*x14[i] - 455.0*x12[i]*y2[i] + 3003.0*x10[i]*y4[i] - 6435.0*x8[i]*y6[i] + 5005.0*x6[i]*y8[i] - 1365.0*x4[i]*y10[i] + 105.0*x2[i]*y12[i] - y14[i]);
       preCoef[totalAN*254+i] = -1.23186332318453*x[i]*y[i]*(x2[i] + y2[i] - 30.0*z2[i])*(7.0*x12[i] - 182.0*x10[i]*y2[i] + 1001.0*x8[i]*y4[i] - 1716.0*x6[i]*y6[i] + 1001.0*x4[i]*y8[i] - 182.0*x2[i]*y10[i] + 7.0*y12[i]);
@@ -1337,7 +1337,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*283+i] = 4.84985075323068*x[i]*(x14[i] - 105.0*x12[i]*y2[i] + 1365.0*x10[i]*y4[i] - 5005.0*x8[i]*y6[i] + 6435.0*x6[i]*y8[i] - 3003.0*x4[i]*y10[i] + 455.0*x2[i]*y12[i] - 15.0*y14[i]);
       prCofDZ[totalAN*284+i] = 0;
         }
-    if (lMax > 16){ 
+    if (lMax > 16){
       preCoef[totalAN*285+i] = 0.869857171920628*y[i]*(17.0*x16[i] - 680.0*x14[i]*y2[i] + 6188.0*x12[i]*y4[i] - 19448.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 12376.0*x6[i]*y10[i] + 2380.0*x4[i]*y12[i] - 136.0*x2[i]*y14[i] + y16[i]);
       preCoef[totalAN*286+i] = 81.1535251976858*x[i]*y[i]*z[i]*(x14[i] - 35.0*x12[i]*y2[i] + 273.0*x10[i]*y4[i] - 715.0*x8[i]*y6[i] + 715.0*x6[i]*y8[i] - 273.0*x4[i]*y10[i] + 35.0*x2[i]*y12[i] - y14[i]);
       preCoef[totalAN*287+i] = -0.624331775925749*y[i]*(x2[i] + y2[i] - 32.0*z2[i])*(15.0*x14[i] - 455.0*x12[i]*y2[i] + 3003.0*x10[i]*y4[i] - 6435.0*x8[i]*y6[i] + 5005.0*x6[i]*y8[i] - 1365.0*x4[i]*y10[i] + 105.0*x2[i]*y12[i] - y14[i]);
@@ -1483,7 +1483,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*318+i] = 5.07209532485536*x16[i] - 608.651438982643*x14[i]*y2[i] + 9231.21349123676*x12[i]*y4[i] - 40617.3393614417*x10[i]*y6[i] + 65277.8668308885*x8[i]*y8[i] - 40617.3393614417*x6[i]*y10[i] + 9231.21349123676*x4[i]*y12[i] - 608.651438982643*x2[i]*y14[i] + 5.07209532485536*y16[i];
       prCofDZ[totalAN*319+i] = 0;
         }
-    if (lMax > 17){ 
+    if (lMax > 17){
       preCoef[totalAN*320+i] = 1.76371153735666*x[i]*y[i]*(9.0*x16[i] - 408.0*x14[i]*y2[i] + 4284.0*x12[i]*y4[i] - 15912.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 15912.0*x6[i]*y10[i] + 4284.0*x4[i]*y12[i] - 408.0*x2[i]*y14[i] + 9.0*y16[i]);
       preCoef[totalAN*321+i] = 5.29113461206997*y[i]*z[i]*(17.0*x16[i] - 680.0*x14[i]*y2[i] + 6188.0*x12[i]*y4[i] - 19448.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 12376.0*x6[i]*y10[i] + 2380.0*x4[i]*y12[i] - 136.0*x2[i]*y14[i] + y16[i]);
       preCoef[totalAN*322+i] = -10.1185847426968*x[i]*y[i]*(x2[i] + y2[i] - 34.0*z2[i])*(x14[i] - 35.0*x12[i]*y2[i] + 273.0*x10[i]*y4[i] - 715.0*x8[i]*y6[i] + 715.0*x6[i]*y8[i] - 273.0*x4[i]*y10[i] + 35.0*x2[i]*y12[i] - y14[i]);
@@ -1637,7 +1637,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
       prCofDZ[totalAN*355+i] = 5.29113461206997*x[i]*(x16[i] - 136.0*x14[i]*y2[i] + 2380.0*x12[i]*y4[i] - 12376.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 19448.0*x6[i]*y10[i] + 6188.0*x4[i]*y12[i] - 680.0*x2[i]*y14[i] + 17.0*y16[i]);
       prCofDZ[totalAN*356+i] = 0;
         }
-    if (lMax > 18){ 
+    if (lMax > 18){
       preCoef[totalAN*357+i] = 0.893383784349949*y[i]*(19.0*x18[i] - 969.0*x16[i]*y2[i] + 11628.0*x14[i]*y4[i] - 50388.0*x12[i]*y6[i] + 92378.0*x10[i]*y8[i] - 75582.0*x8[i]*y10[i] + 27132.0*x6[i]*y12[i] - 3876.0*x4[i]*y14[i] + 171.0*x2[i]*y16[i] - y18[i]);
       preCoef[totalAN*358+i] = 11.0143750205445*x[i]*y[i]*z[i]*(9.0*x16[i] - 408.0*x14[i]*y2[i] + 4284.0*x12[i]*y4[i] - 15912.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 15912.0*x6[i]*y10[i] + 4284.0*x4[i]*y12[i] - 408.0*x2[i]*y14[i] + 9.0*y16[i]);
       preCoef[totalAN*359+i] = -0.640197544188601*y[i]*(x2[i] + y2[i] - 36.0*z2[i])*(17.0*x16[i] - 680.0*x14[i]*y2[i] + 6188.0*x12[i]*y4[i] - 19448.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 12376.0*x6[i]*y10[i] + 2380.0*x4[i]*y12[i] - 136.0*x2[i]*y14[i] + y16[i]);
@@ -1802,7 +1802,7 @@ void getCfactorsD(double* preCoef, double* prCofDX, double* prCofDY, double* prC
 
 
 
-    if (lMax > 19){ 
+    if (lMax > 19){
 preCoef[totalAN*396 + i] = 3.61792858037396*x[i]*y[i]*(5.0*x18[i] - 285.0*x16[i]*y2[i] + 3876.0*x14[i]*y4[i] - 19380.0*x12[i]*y6[i] + 41990.0*x10[i]*y8[i] - 41990.0*x8[i]*y10[i] + 19380.0*x6[i]*y12[i] - 3876.0*x4[i]*y14[i] + 285.0*x2[i]*y16[i] - 5.0*y18[i]);
 preCoef[totalAN*397 + i] = 5.72044736290064*y[i]*z[i]*(19.0*x18[i] - 969.0*x16[i]*y2[i] + 11628.0*x14[i]*y4[i] - 50388.0*x12[i]*y6[i] + 92378.0*x10[i]*y8[i] - 75582.0*x8[i]*y10[i] + 27132.0*x6[i]*y12[i] - 3876.0*x4[i]*y14[i] + 171.0*x2[i]*y16[i] - y18[i]);
 preCoef[totalAN*398 + i] = -1.29542623480908*x[i]*y[i]*(x2[i] + y2[i] - 38.0*z2[i])*(9.0*x16[i] - 408.0*x14[i]*y2[i] + 4284.0*x12[i]*y4[i] - 15912.0*x10[i]*y6[i] + 24310.0*x8[i]*y8[i] - 15912.0*x6[i]*y10[i] + 4284.0*x4[i]*y12[i] - 408.0*x2[i]*y14[i] + 9.0*y16[i]);
@@ -1973,7 +1973,7 @@ prCofDZ[totalAN*435+i] = 5.72044736290064*x[i]*(x18[i] - 171.0*x16[i]*y2[i] + 38
 prCofDZ[totalAN*436+i] = 0 ;
 
         }
-      
+
 
 }}}}}}}}}}}}}}}}}
     }
@@ -2022,7 +2022,7 @@ void getCD(
   double  preVal1;
   double  preVal2;
   double  preVal3;
-    
+
   double  preValX1;
   double  preValY1;
   double  preValZ1;
@@ -2055,7 +2055,7 @@ void getCD(
     }
     for (int n = 0; n < Ns; n++) {
       C_mu(posI, typeJ, n, 0) += bOa[n*Ns + k]*sumMe;
-    } 
+    }
   }
 
   shift = 0;
@@ -2073,12 +2073,12 @@ void getCD(
           CDevY_mu(indices[i], posI, typeJ, n, 0) += bOa[n*Ns + k]*preValY;
           CDevZ_mu(indices[i], posI, typeJ, n, 0) += bOa[n*Ns + k]*preValZ;
         }
-      } 
+      }
     }
   }
 
   // l=1-------------------------------------------------------------------------------------------------
-  if (lMax > 0) { 
+  if (lMax > 0) {
     LNsNs = NsNs;
     LNs = Ns;
 
@@ -2089,7 +2089,7 @@ void getCD(
         shift++;
       }
     }
-    
+
     shift = 0 ;
     double sumMe1;
     double sumMe2;
@@ -2123,7 +2123,7 @@ void getCD(
             preVal1 = preVal*z[i];
             preVal2 = preVal*x[i];
             preVal3 = preVal*y[i];
-           
+
             preValX1 = preVal1*x[i];
             preValY1 = preVal1*y[i];
             preValZ1 = preVal1*z[i] + preExp;
@@ -2158,9 +2158,9 @@ void getCD(
 //
 //[NsTs100*i_center*totalAN + Ns100*jd*totalAN + buffShift*totalAN*Ns + kd*totalAN + i_atom]
 //
-  if (lMax > 1) { 
-    for (int restOfLs = 2; restOfLs <= lMax; restOfLs++) {	 
-      LNsNs=restOfLs*NsNs; LNs=restOfLs*Ns; 
+  if (lMax > 1) {
+    for (int restOfLs = 2; restOfLs <= lMax; restOfLs++) {
+      LNsNs=restOfLs*NsNs; LNs=restOfLs*Ns;
       shift = 0;
       for (int k = 0; k < Ns; k++) {
         for (int i = 0; i < Asize; i++) {
@@ -2273,7 +2273,7 @@ void getPD(
               shiftAll++;
             }
           }
-       } else { 
+       } else {
           for(int k = 0; k < Ns; k++){
             for(int kd = 0; kd < Ns; kd++){
               double buffDouble = 0;
@@ -2402,7 +2402,7 @@ void getPDWithCompression(
                                                                                      +Cnnd_u(i_center,j,kd,buffShift)*CdevY_u(i_atom, i_center, jd, k, buffShift));
                                 derivatives_mu(i_center, i_idx, 2, shiftAll) += prel*(Cnnd_u(i_center,j,k,buffShift)*CdevZ_u(i_atom, i_center, jd, kd, buffShift)
                                                                                      +Cnnd_u(i_center,j,kd,buffShift)*CdevZ_u(i_atom, i_center, jd, k, buffShift));
-                                
+
                             }}
                             shiftAll++;
                             }
@@ -2472,9 +2472,9 @@ void soapGTO(
   double oOeta = 1.0/eta;
   double oOeta3O2 = sqrt(oOeta*oOeta*oOeta);
   double nMax2 = nMax*nMax;
-  auto centers_u = centers.unchecked<2>(); 
-  auto center_indices_u = center_indices.unchecked<1>(); 
-  auto positions_u = positions.unchecked<2>(); 
+  auto centers_u = centers.unchecked<2>();
+  auto center_indices_u = center_indices.unchecked<1>();
+  auto positions_u = positions.unchecked<2>();
   int nFeatures = 0;
   bool crossover = true;
   if ( compression == "mu1nu1" ){
@@ -2520,7 +2520,7 @@ void soapGTO(
 
   double* bOa = (double*) malloc((lMax+1)*nMax2*sizeof(double));
   double* aOa = (double*) malloc((lMax+1)*nMax*sizeof(double));
-  
+
   // Initialize temporary numpy array for storing the coefficients and the
   // averaged coefficients if inner averaging was requested
   const int n_coeffs = nSpecies*nMax*(lMax + 1) * (lMax + 1);
@@ -2551,7 +2551,7 @@ void soapGTO(
   auto cdevY_u = cdevY.unchecked<5>();
   auto cdevZ_u = cdevZ.unchecked<5>();
 
-  auto cnnd_mu = cnnd.mutable_unchecked<4>(); 
+  auto cnnd_mu = cnnd.mutable_unchecked<4>();
   auto cdevX_mu = cdevX.mutable_unchecked<5>();
   auto cdevY_mu = cdevY.mutable_unchecked<5>();
   auto cdevZ_mu = cdevZ.mutable_unchecked<5>();
@@ -2588,12 +2588,12 @@ void soapGTO(
             // j is the internal index for this atomic number
             int j = ZIndexMap[ZIndexPair.first];
             int n_neighbours = ZIndexPair.second.size();
-         
+
             // Save the neighbour distances into the arrays dx, dy and dz
             getDeltaD(dx, dy, dz, positions, ix, iy, iz, ZIndexPair.second);
             getRsZsD(dx, x2, x4, x6, x8, x10, x12, x14, x16, x18, dy, y2, y4, y6, y8, y10, y12, y14, y16, y18, dz, r2, r4, r6, r8, r10, r12, r14, r16, r18,  z2, z4, z6, z8, z10, z12, z14, z16, z18, r20, x20, y20, z20, n_neighbours, lMax);
             getWeights(n_neighbours, r1, r2, true, weighting, weights);
-      
+
             //Multiply all of the weights by the element-specific weights (default to 1).
             //This enables straightforward implementation of element-specific weighting
             //if so specified by user.
@@ -2611,12 +2611,12 @@ void soapGTO(
     // except for user-specified element-specific weighting.
     } else {
         int n_neighbours = result.indices.size();
-         
+
         // Save the neighbour distances into the arrays dx, dy and dz
         getDeltaD(dx, dy, dz, positions, ix, iy, iz, result.indices);
         getRsZsD(dx, x2, x4, x6, x8, x10, x12, x14, x16, x18, dy, y2, y4, y6, y8, y10, y12, y14, y16, y18, dz, r2, r4, r6, r8, r10, r12, r14, r16, r18,  z2, z4, z6, z8, z10, z12, z14, z16, z18, r20, x20, y20, z20, n_neighbours, lMax);
         getWeights(n_neighbours, r1, r2, true, weighting, weights);
-      
+
         //Multiply all of the weights by the element-specific weights (default to 1).
         //This enables straightforward implementation of element-specific weighting
         //if so specified by user.
@@ -2653,8 +2653,8 @@ void soapGTO(
     // If inner averaging is requested, average the coefficients over the
     // centers (axis 0) before calculating the power spectrum.
     if (average == "inner") {
-        auto cnnd_ave_mu = cnnd_ave.mutable_unchecked<4>(); 
-        auto cnnd_ave_u = cnnd_ave.unchecked<4>(); 
+        auto cnnd_ave_mu = cnnd_ave.mutable_unchecked<4>();
+        auto cnnd_ave_u = cnnd_ave.unchecked<4>();
         for (int i = 0; i < nCenters; i++) {
             for (int j = 0; j < nSpecies; j++) {
                 for (int k = 0; k < nMax; k++) {
@@ -2695,7 +2695,7 @@ void soapGTO(
         double* ps_temp_raw = new double[nCenters*nFeatures]();
         py::array_t<double> ps_temp({nCenters, nFeatures}, ps_temp_raw);
         auto ps_temp_mu = ps_temp.mutable_unchecked<2>();
-        
+
         if (compression == "mu1nu1"){
             auto cnnd_compressed_mu = cnnd_compressed.mutable_unchecked<3>();
             for (int i = 0; i < nCenters; i++) {

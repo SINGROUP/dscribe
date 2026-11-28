@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,12 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+import ase.geometry.cell
 import numpy as np
 from ase import Atoms
-import ase.geometry.cell
 
-from dscribe.descriptors.descriptormatrix import DescriptorMatrix
 import dscribe.ext
+from dscribe.descriptors.descriptormatrix import DescriptorMatrix
 
 
 class CoulombMatrix(DescriptorMatrix):
@@ -99,8 +98,8 @@ class CoulombMatrix(DescriptorMatrix):
         for s in system:
             if len(s) > self.n_atoms_max:
                 raise ValueError(
-                    "One of the given systems has more atoms ({}) than allowed "
-                    "by n_atoms_max ({}).".format(len(s), self.n_atoms_max)
+                    f"One of the given systems has more atoms ({len(s)}) than allowed "
+                    f"by n_atoms_max ({self.n_atoms_max})."
                 )
         inp = [(i_sys,) for i_sys in system]
 

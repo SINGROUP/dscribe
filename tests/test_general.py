@@ -1,19 +1,18 @@
 import math
 
+import ase.data
 import numpy as np
 import pytest
-from ase.lattice.cubic import SimpleCubicFactory
-from ase.build import bulk
-import ase.data
 from ase import Atoms
+from ase.build import bulk
+from ase.lattice.cubic import SimpleCubicFactory
 from scipy.special import erf
 
+import dscribe.ext
 from dscribe.core import System
 from dscribe.descriptors import ACSF, SOAP
-from dscribe.utils.species import symbols_to_numbers
 from dscribe.utils.geometry import get_extended_system
-import dscribe.ext
-
+from dscribe.utils.species import symbols_to_numbers
 
 H2O = Atoms(
     cell=[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
@@ -220,6 +219,38 @@ def test_extended_system():
     assert np.allclose(result.positions, ext_system.get_positions())
 
 
+def assert_cell_list(pos, all_distances, cutoff, tie_tolerance=1e-8):
+    """Checks the cell list neighbours of every atom against a naive search.
+
+    Atoms whose distance is within tie_tolerance of the cutoff are accepted
+    whether or not they are included: whether they fall inside depends on the
+    last bit of the computed distance, which differs between the C++ code and
+    numpy (whose SIMD code paths depend on the CPU). Distances are compared
+    with a relative tolerance for the same reason.
+    """
+    cell_list = dscribe.ext.CellList(pos, cutoff)
+    for idx in range(len(pos)):
+        result = cell_list.get_neighbours_for_index(idx)
+        indices = np.array(result.indices, dtype=int)
+        distances = np.array(result.distances)
+        sort_order = np.argsort(indices)
+        indices = indices[sort_order]
+        distances = distances[sort_order]
+
+        distances_naive = all_distances[idx]
+        others = np.arange(len(pos)) != idx
+        inside = set(np.where(others & (distances_naive < cutoff - tie_tolerance))[0])
+        ties = set(
+            np.where(others & (np.abs(distances_naive - cutoff) <= tie_tolerance))[0]
+        )
+        found = set(indices)
+        assert inside <= found, f"Neighbours of atom {idx} missing: {inside - found}"
+        assert found <= inside | ties, (
+            f"Atoms outside the cutoff returned for atom {idx}: {found - inside - ties}"
+        )
+        assert np.allclose(distances, distances_naive[indices], atol=0, rtol=1e-12)
+
+
 def test_cell_list():
     """Tests that the cell list implementation returns identical results
     with the naive calculation.
@@ -232,21 +263,7 @@ def test_cell_list():
     pos = system.get_positions()
     all_distances_naive = system.get_all_distances()
     for cutoff in np.array([0.5, 1, 1.5, 2]) * a * n_copies:
-        cell_list = dscribe.ext.CellList(pos, cutoff)
-        for idx in range(len(system)):
-            result = cell_list.get_neighbours_for_index(idx)
-            indices = result.indices
-            distances = result.distances
-            sort_order = np.argsort(indices)
-            indices = np.array(indices)[sort_order]
-            distances = np.array(distances)[sort_order]
-            indices_naive = np.where(np.linalg.norm(pos - pos[idx], axis=1) <= cutoff)[
-                0
-            ]
-            indices_naive = indices_naive[indices_naive != idx]
-            distances_naive = all_distances_naive[idx, indices_naive]
-            assert np.array_equal(indices, indices_naive)
-            assert np.allclose(distances, distances_naive, atol=1e-16, rtol=1e-16)
+        assert_cell_list(pos, all_distances_naive, cutoff)
 
     # Triclinic finite system: cell > cutoff
     system = Atoms(
@@ -266,21 +283,7 @@ def test_cell_list():
     pos = system.get_positions()
     all_distances_naive = system.get_all_distances()
     for cutoff in np.arange(1, 5):
-        cell_list = dscribe.ext.CellList(pos, cutoff)
-        for idx in range(len(system)):
-            result = cell_list.get_neighbours_for_index(idx)
-            indices = result.indices
-            distances = result.distances
-            sort_order = np.argsort(indices)
-            indices = np.array(indices)[sort_order]
-            distances = np.array(distances)[sort_order]
-            indices_naive = np.where(np.linalg.norm(pos - pos[idx], axis=1) <= cutoff)[
-                0
-            ]
-            indices_naive = indices_naive[indices_naive != idx]
-            distances_naive = all_distances_naive[idx, indices_naive]
-            assert np.array_equal(indices, indices_naive)
-            assert np.allclose(distances, distances_naive, atol=1e-16, rtol=1e-16)
+        assert_cell_list(pos, all_distances_naive, cutoff)
 
     # System smaller than cutoff
     system = Atoms(
@@ -332,12 +335,12 @@ def test_cell_list():
     indices = result.indices
     distances = result.distances
     assert indices == [0]
-    assert distances[0] == pytest.approx(0.2, abs=0, rel=7)
+    assert distances[0] == pytest.approx(0.2, abs=0, rel=1e-7)
     result = cell_list.get_neighbours_for_position(1, 1.2, 1)
     indices = result.indices
     distances = result.distances
     assert indices == [1]
-    assert distances[0] == pytest.approx(0.2, abs=0, rel=7)
+    assert distances[0] == pytest.approx(0.2, abs=0, rel=1e-7)
 
 
 def test_cdf():

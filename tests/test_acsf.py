@@ -1,25 +1,26 @@
 import math
-import pytest
+
 import numpy as np
+import pytest
 from ase import Atoms
 from ase.build import bulk
 from conftest import (
-    assert_n_features,
-    assert_dtype,
-    assert_cell,
-    assert_no_system_modification,
-    assert_sparse,
     assert_basis,
-    assert_parallellization,
-    assert_symmetries,
-    assert_periodic,
+    assert_cell,
     assert_derivatives,
-    assert_derivatives_include,
     assert_derivatives_exclude,
+    assert_derivatives_include,
+    assert_dtype,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_parallellization,
+    assert_periodic,
+    assert_sparse,
+    assert_symmetries,
     get_simple_finite,
 )
-from dscribe.descriptors import ACSF
 
+from dscribe.descriptors import ACSF
 
 # =============================================================================
 # Utilities

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd ..
-ruff format --check
-
-
+# Can be run from any directory. Extra arguments are passed on.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+uv run ruff format --check "$@"

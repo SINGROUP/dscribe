@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,10 +14,21 @@ limitations under the License.
 """
 
 from dscribe.descriptors.acsf import ACSF
-from dscribe.descriptors.mbtr import MBTR
-from dscribe.descriptors.valleoganov import ValleOganov
-from dscribe.descriptors.lmbtr import LMBTR
-from dscribe.descriptors.ewaldsummatrix import EwaldSumMatrix
 from dscribe.descriptors.coulombmatrix import CoulombMatrix
+from dscribe.descriptors.ewaldsummatrix import EwaldSumMatrix
+from dscribe.descriptors.lmbtr import LMBTR
+from dscribe.descriptors.mbtr import MBTR
 from dscribe.descriptors.sinematrix import SineMatrix
 from dscribe.descriptors.soap import SOAP
+from dscribe.descriptors.valleoganov import ValleOganov
+
+__all__ = [
+    "ACSF",
+    "CoulombMatrix",
+    "EwaldSumMatrix",
+    "LMBTR",
+    "MBTR",
+    "SineMatrix",
+    "SOAP",
+    "ValleOganov",
+]

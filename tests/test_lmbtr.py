@@ -1,29 +1,28 @@
-import pytest
 import numpy as np
+import pytest
 from ase import Atoms
 from ase.build import bulk
-from dscribe.descriptors import LMBTR
-
 from conftest import (
-    assert_n_features,
-    assert_dtype,
     assert_basis,
-    assert_no_system_modification,
-    assert_sparse,
-    assert_parallellization,
-    assert_symmetries,
-    assert_normalization,
     assert_centers,
     assert_derivatives,
     assert_derivatives_exclude,
     assert_derivatives_include,
+    assert_dtype,
     assert_mbtr_location,
     assert_mbtr_location_exception,
     assert_mbtr_peak,
-    assert_systems,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_normalization,
+    assert_parallellization,
+    assert_sparse,
+    assert_symmetries,
     assert_systems,
     get_simple_finite,
 )
+
+from dscribe.descriptors import LMBTR
 
 # =============================================================================
 # Utilities

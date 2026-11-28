@@ -1,25 +1,25 @@
 [build-system]
 requires = [
-    "setuptools>=42",
-    "wheel",
-    "pybind11>=2.10.0",
+    "setuptools>=77",
+    "pybind11>=3.0",
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = 'dscribe'
-version = '2.1.2'
+version = '2.1.3'
 description = 'A Python package for creating feature transformations in applications of machine learning to materials science.'
 readme = "README.md"
-license = { file = "LICENSE" }
-requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 dependencies = [
-    "numpy",
-    "scipy",
-    "ase>=3.19.0",
-    "scikit-learn",
-    "joblib>=1.0.0",
-    "sparse",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "ase>=3.22",
+    "scikit-learn>=1.1",
+    "joblib>=1.1",
+    "sparse>=0.15",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -27,44 +27,95 @@ classifiers = [
     "Intended Audience :: Developers",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Physics",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
     "Operating System :: Unix",
     "Programming Language :: C",
     "Programming Language :: C++",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3 :: Only",
 ]
 keywords = ['descriptor', 'machine learning', 'atomistic structure', 'materials science']
 
 [project.urls]
-Documentation = 'https://singroup.github.io/dscribe/latest/'
-Source = "https://singroup.github.io/dscribe"
+Homepage = "https://singroup.github.io/dscribe/latest/"
+Documentation = "https://singroup.github.io/dscribe/latest/"
+Source = "https://github.com/SINGROUP/dscribe"
+Issues = "https://github.com/SINGROUP/dscribe/issues"
+Changelog = "https://singroup.github.io/dscribe/latest/changelog.html"
 
-[project.optional-dependencies]
+[dependency-groups]
+test = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "matplotlib>=3.9",
+]
+docs = [
+    "sphinx>=7",
+    "sphinx-rtd-theme>=2",
+    "sphinxcontrib-bibtex>=2.6",
+]
+lint = [
+    # Pinned so that new ruff releases do not change the lint/format results in CI
+    "ruff==0.17.6",
+]
 dev = [
-    "coverage",
-    "ruff",
-    "coveralls",
+    { include-group = "test" },
+    { include-group = "docs" },
+    { include-group = "lint" },
+    # Only needed for regenerating the Ewald reference data in tests/testutils.py
     "pymatgen>=2023.3.23",
-    "sphinx",
-    "sphinx_rtd_theme",
-    "sphinxcontrib-bibtex",
-    "pytest",
 ]
 
 [tool.setuptools.packages.find]
 include = ["dscribe*"]
 exclude = ["tests*"]
 
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+
+[tool.coverage.run]
+source = ["dscribe"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.cibuildwheel]
+# Same set of wheels as previous releases (including win32 and free-threaded
+# 3.14), minus the end-of-life Python 3.9. Pre-release CPython versions are left
+# out until they are tested in CI.
+build = "cp310-* cp311-* cp312-* cp313-* cp314-* cp314t-*"
+skip = ["*-manylinux_i686", "*-musllinux_i686"]
+# Quick smoke test of each built wheel; the full suite runs in ci.yml.
+test-sources = ["tests", "pyproject.toml"]
+test-requires = ["pytest>=8"]
+test-command = "pytest tests/test_soap.py tests/test_coulombmatrix.py tests/test_kernels.py"
+# numba (required by sparse) has no musllinux or 32-bit Windows wheels, so the
+# test environment cannot be installed there.
+test-skip = "*-musllinux_* *-win32"
+
+[tool.cibuildwheel.macos]
+# C++17 aligned allocation (used by Eigen) requires macOS 10.13
+environment = { MACOSX_DEPLOYMENT_TARGET = "10.13" }
+
 [tool.ruff]
-include = ["dscribe/*.py", "tests/*.py"]
+extend-exclude = [
+    "dependencies",
+    # The tutorials embed these with fixed line ranges (literalinclude :lines:),
+    # so automatic formatting would break the docs.
+    "examples",
+]
 
 # Same as Black
 line-length = 88
@@ -74,6 +125,9 @@ indent-width = 4
 select = [
     "E", # pycodestyle
     "W", # pycodestyle
+    "F", # pyflakes
+    "I", # isort
+    "UP", # pyupgrade
     "PL", # pylint
 ]
 ignore = [
@@ -82,10 +136,10 @@ ignore = [
     "E731", # Do not assign a lambda expression, use a def
     "E402", # Module level import not at top of file
     "E741", # Ambiguous variable name
-    "W605", # Invalid escape sequence
     "PLR0911", # Too many return statements
     "PLR0912", # Too many branches
     "PLR0913", # Too many arguments in function definition
+    "PLR0917", # Too many positional arguments
     "PLR0915", # Too many statements
     "PLR2004", # Magic value used instead of constant
     "PLW0603", # Using the global statement

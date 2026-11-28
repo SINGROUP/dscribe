@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,16 +15,13 @@ limitations under the License.
 
 from abc import ABC, abstractmethod
 
-import numpy as np
-
-import sparse as sp
-
 import ase.geometry.cell
+import joblib
+import numpy as np
+import sparse as sp
+from joblib import Parallel, delayed
 
 from dscribe.utils.species import get_atomic_numbers
-
-import joblib
-from joblib import Parallel, delayed
 
 
 class Descriptor(ABC):
@@ -41,8 +37,8 @@ class Descriptor(ABC):
         supported_dtype = set(("float32", "float64"))
         if dtype not in supported_dtype:
             raise ValueError(
-                "Invalid output data type '{}' given. Please use "
-                "one of the following: {}".format(dtype, supported_dtype)
+                f"Invalid output data type '{dtype}' given. Please use "
+                f"one of the following: {supported_dtype}"
             )
         self.sparse = sparse
         self.periodic = periodic
@@ -79,9 +75,7 @@ class Descriptor(ABC):
         """
         methods = {"numerical", "auto"}
         if method not in methods:
-            raise ValueError(
-                "Invalid method specified. Please choose from: {}".format(methods)
-            )
+            raise ValueError(f"Invalid method specified. Please choose from: {methods}")
         if method == "auto":
             method = "numerical"
         return method
@@ -156,7 +150,7 @@ class Descriptor(ABC):
         if not zs.issubset(self._atomic_number_set):
             raise ValueError(
                 "The following atomic numbers are not defined "
-                "for this descriptor: {}".format(zs.difference(self._atomic_number_set))
+                f"for this descriptor: {zs.difference(self._atomic_number_set)}"
             )
         return atomic_numbers
 
@@ -327,7 +321,7 @@ class Descriptor(ABC):
                     current_percent = (i_sample + 1) / n_samples * 100
                     if current_percent >= old_percent + 1:
                         old_percent = current_percent
-                        print("Process {0}: {1:.1f} %".format(index, current_percent))
+                        print(f"Process {index}: {current_percent:.1f} %")
 
             if static_size is not None and is_sparse:
                 data = np.concatenate(data)
@@ -555,7 +549,7 @@ class Descriptor(ABC):
                     current_percent = (i_sample + 1) / n_samples * 100
                     if current_percent >= old_percent + 1:
                         old_percent = current_percent
-                        print("Process {0}: {1:.1f} %".format(index, current_percent))
+                        print(f"Process {index}: {current_percent:.1f} %")
 
             if is_sparse:
                 if descriptor_shape is not None:
@@ -605,7 +599,7 @@ class Descriptor(ABC):
                     current_percent = (i_sample + 1) / n_samples * 100
                     if current_percent >= old_percent + 1:
                         old_percent = current_percent
-                        print("Process {0}: {1:.1f} %".format(index, current_percent))
+                        print(f"Process {index}: {current_percent:.1f} %")
 
             if is_sparse and derivatives_shape is not None:
                 data_der = np.concatenate(data_der)

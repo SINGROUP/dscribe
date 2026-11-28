@@ -1,28 +1,30 @@
 import math
-import pytest
+
 import numpy as np
+import pytest
 import scipy.constants
+from conftest import (
+    assert_derivatives,
+    assert_derivatives_exclude,
+    assert_derivatives_include,
+    assert_matrix_descriptor_eigenspectrum,
+    assert_matrix_descriptor_exceptions,
+    assert_matrix_descriptor_random,
+    assert_matrix_descriptor_sorted,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_parallellization,
+    assert_sparse,
+    assert_symmetries,
+    get_simple_finite,
+    get_simple_periodic,
+)
 from testutils import (
-    get_ewald_sum_matrix_default_setup,
     get_ewald_sum_matrix_automatic_setup,
+    get_ewald_sum_matrix_default_setup,
     load_ewald,
 )
-from conftest import (
-    assert_n_features,
-    assert_matrix_descriptor_exceptions,
-    assert_matrix_descriptor_sorted,
-    assert_matrix_descriptor_eigenspectrum,
-    assert_matrix_descriptor_random,
-    assert_no_system_modification,
-    assert_sparse,
-    assert_parallellization,
-    assert_symmetries,
-    assert_derivatives,
-    assert_derivatives_include,
-    assert_derivatives_exclude,
-    get_simple_periodic,
-    get_simple_finite,
-)
+
 from dscribe.descriptors import EwaldSumMatrix
 
 r_cut = 30
@@ -223,17 +225,17 @@ def test_unit_cells():
     # A system without cell should produce an error
     molecule.set_cell([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
     with pytest.raises(ValueError):
-        nocell = desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
+        desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
 
     # Large cell
     molecule.set_pbc(True)
     molecule.set_cell([[20.0, 0.0, 0.0], [0.0, 30.0, 0.0], [0.0, 0.0, 40.0]])
-    largecell = desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
+    desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
 
     # Cubic cell
     molecule.set_cell([[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]])
-    cubic_cell = desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
+    desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
 
     # Triclinic cell
     molecule.set_cell([[0.0, 2.0, 2.0], [2.0, 0.0, 2.0], [2.0, 2.0, 0.0]])
-    triclinic_smallcell = desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)
+    desc.create(molecule, a=0.5, r_cut=r_cut, g_cut=g_cut)

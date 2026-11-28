@@ -31,7 +31,7 @@ class Descriptor {
         /**
          * Pure virtual function for getting the number of features.
          */
-        virtual int get_number_of_features() const = 0; 
+        virtual int get_number_of_features() const = 0;
 
         Descriptor(bool periodic, string average="", double cutoff=0, string normalization="none");
         const bool periodic;

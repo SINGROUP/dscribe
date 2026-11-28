@@ -112,4 +112,3 @@ A graph of the output for the same structure created with different descriptors.
 .. bibliography:: ../../references.bib
    :style: unsrt
    :filter: docname in docnames
-
