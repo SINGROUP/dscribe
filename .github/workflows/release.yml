@@ -1,23 +1,16 @@
 name: Release
 
-# Builds the sdist and wheels. Publishing to PyPI only happens for version tags
-# (vX.Y.Z); pull requests touching the build and manual runs only build.
+# Builds the sdist and wheels for version tags (vX.Y.Z) and publishes them to
+# PyPI. Wheel builds take long, so they do not run on pull requests; a manual
+# run (Actions > Release > Run workflow) builds them without publishing.
 on:
   push:
     tags: ["v*"]
-  pull_request:
-    paths:
-      - setup.py
-      - pyproject.toml
-      - MANIFEST.in
-      - dscribe/ext/**
-      - dependencies/**
-      - .github/workflows/release.yml
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
