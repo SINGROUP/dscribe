@@ -62,13 +62,13 @@ docs = [
     "sphinxcontrib-bibtex>=2.6",
 ]
 lint = [
-    "ruff>=0.8",
+    # Pinned so that new ruff releases do not change the lint/format results in CI
+    "ruff==0.17.6",
 ]
 dev = [
     { include-group = "test" },
     { include-group = "docs" },
     { include-group = "lint" },
-    "pre-commit>=3",
     # Only needed for regenerating the Ewald reference data in tests/testutils.py
     "pymatgen>=2023.3.23",
 ]

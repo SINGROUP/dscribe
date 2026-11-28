@@ -29,7 +29,6 @@ submodule and create an environment with all the development dependencies:
 
     git submodule update --init
     uv sync --group dev
-    uv run pre-commit install
 
 This compiles the C++ extension and installs the package in editable mode.
 Changes to the Python code are picked up automatically, but after modifying the
@@ -39,10 +38,9 @@ Common tasks:
 
 .. code-block:: sh
 
-    uv run pytest                     # Run the tests
-    uv run ruff check                 # Lint
-    uv run ruff format                # Format
-    uv run pre-commit run --all-files # Run all pre-commit checks
+    uv run pytest       # Run the tests
+    uv run ruff check   # Lint
+    uv run ruff format  # Format
     uv run sphinx-build -b html docs/src docs/_build/html  # Build the docs
 
 Note that the tests should be started with :code:`pytest`, not
@@ -52,9 +50,9 @@ extension) is imported instead of the source folder.
 Code style guideline
 --------------------
   - Code is formatted and linted with `ruff <https://docs.astral.sh/ruff/>`_
-    (formatting is compatible with the Black code style). The pre-commit hooks
-    run it automatically on each commit, and any remaining issues are caught by
-    the checks in CI.
+    (formatting is compatible with the Black code style). Run
+    :code:`uv run ruff format` and :code:`uv run ruff check` before
+    committing; the same checks run in CI on every pull request.
   - Classes and functions should be documented by following the `Google style guide
     <http://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings>`_
     that can be interpreted by the `sphinx Napoleon-extension

@@ -23,8 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
-      - name: pre-commit (ruff, formatting, whitespace)
-        run: uvx pre-commit run --all-files --show-diff-on-failure
+      # --only-group installs just ruff, not the package itself
+      - name: Lint
+        run: uv run --only-group lint ruff check --output-format=github
+      - name: Check formatting
+        run: uv run --only-group lint ruff format --check --diff
 
   test:
     name: test (${{ matrix.os }}, py${{ matrix.python-version }})
