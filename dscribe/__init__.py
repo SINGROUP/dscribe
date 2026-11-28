@@ -14,4 +14,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
 from dscribe.core.system import System
+
+try:
+    __version__ = version("dscribe")
+except PackageNotFoundError:  # pragma: no cover - running from a source tree
+    __version__ = "unknown"

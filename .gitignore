@@ -97,3 +97,8 @@ profiling
 examples/**/*.npy
 examples/**/*.npz
 examples/**/*.pt
+
+# Tooling
+.ruff_cache/
+wheelhouse/
+uv.lock
