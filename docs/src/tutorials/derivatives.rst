@@ -42,7 +42,7 @@ looks like this:
    atom location during derivative calculation.
  - :code:`return_descriptor`: Whether or not to return the descriptor as well.
    If you anyways need to compute the descriptor, it is typically faster to use
-   this option instead of a separate :code:`create`-call. 
+   this option instead of a separate :code:`create`-call.
  - :code:`n_jobs`: Number of parallel jobs. Only applicable when multiple
    systems are provided, upon which the job is split between multiple processes.
 

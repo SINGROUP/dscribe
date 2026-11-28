@@ -28,7 +28,7 @@ DescriptorLocal::DescriptorLocal(bool periodic, string average, double cutoff, s
 }
 
 void DescriptorLocal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> cell,
@@ -48,7 +48,7 @@ void DescriptorLocal::create(
 }
 
 void DescriptorLocal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> cell,
@@ -68,7 +68,7 @@ void DescriptorLocal::create(
 }
 
 void DescriptorLocal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> centers
@@ -80,7 +80,7 @@ void DescriptorLocal::create(
 }
 
 void DescriptorLocal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<int> centers
@@ -114,8 +114,8 @@ void DescriptorLocal::create(
  *    the atomic density changes as atoms move around.
  */
 void DescriptorLocal::derivatives_numerical(
-    py::array_t<double> derivatives, 
-    py::array_t<double> descriptor, 
+    py::array_t<double> derivatives,
+    py::array_t<double> descriptor,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> cell,
@@ -205,7 +205,7 @@ void DescriptorLocal::derivatives_numerical(
                 int true_index = center_true_indices_u(ext_index);
                 centers_set.insert(true_index);
             }
-            centers_local_idx = vector<int>(centers_set.begin(), centers_set.end()); 
+            centers_local_idx = vector<int>(centers_set.begin(), centers_set.end());
         }
 
         // If there are no centers within the cutoff radius from the atom, the

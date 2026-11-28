@@ -2,11 +2,10 @@ import numpy as np
 from ase.build import molecule
 
 from dscribe.descriptors import SOAP
-from dscribe.kernels import REMatchKernel
-from dscribe.kernels import AverageKernel
+from dscribe.kernels import AverageKernel, REMatchKernel
 
 
-def test_difference():
+def test_average_difference():
     """Tests that the similarity is correct."""
     # Create SOAP features for a system
     desc = SOAP(
@@ -44,7 +43,7 @@ def test_difference():
     assert K[0, 1] > 0.9
 
 
-def test_metrics():
+def test_average_metrics():
     """Tests that different metrics as defined by scikit-learn can be used."""
     # Create SOAP features for a system
     desc = SOAP(
@@ -62,18 +61,18 @@ def test_metrics():
 
     # Linear dot-product kernel
     kernel = AverageKernel(metric="linear")
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
     # Gaussian kernel
     kernel = AverageKernel(metric="rbf", gamma=1)
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
     # Laplacian kernel
     kernel = AverageKernel(metric="laplacian", gamma=1)
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
 
-def test_xy():
+def test_average_xy():
     """Tests that the kernel can be also calculated between two different
     sets, which is necessary for making predictions with kernel-based
     methods.
@@ -104,7 +103,7 @@ def test_xy():
     assert K.shape, (2, 1)
 
 
-def test_sparse():
+def test_average_sparse():
     """Tests that sparse features may also be used to construct the kernels."""
     # Create SOAP features for a system
     desc = SOAP(
@@ -120,10 +119,10 @@ def test_sparse():
     a = molecule("H2O")
     a_feat = desc.create(a)
     kernel = AverageKernel(metric="linear")
-    K = kernel.create([a_feat])
+    kernel.create([a_feat])
 
 
-def test_difference():
+def test_rematch_difference():
     """Tests that the similarity is correct."""
     # Create SOAP features for a system
     desc = SOAP(
@@ -193,7 +192,7 @@ def test_convergence_infinity():
     assert np.allclose(K_re, K_ave)
 
 
-def test_metrics():
+def test_rematch_metrics():
     """Tests that different metrics as defined by scikit-learn can be used."""
     # Create SOAP features for a system
     desc = SOAP(
@@ -211,18 +210,18 @@ def test_metrics():
 
     # Linear dot-product kernel
     kernel = REMatchKernel(metric="linear", alpha=0.1, threshold=1e-6)
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
     # Gaussian kernel
     kernel = REMatchKernel(metric="rbf", gamma=1, alpha=0.1, threshold=1e-6)
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
     # Laplacian kernel
     kernel = REMatchKernel(metric="laplacian", gamma=1, alpha=0.1, threshold=1e-6)
-    K = kernel.create([a_features, a_features])
+    kernel.create([a_features, a_features])
 
 
-def test_xy():
+def test_rematch_xy():
     """Tests that the kernel can be also calculated between two different
     sets, which is necessary for making predictions with kernel-based
     methods.
@@ -253,7 +252,7 @@ def test_xy():
     assert K.shape == (2, 1)
 
 
-def test_sparse():
+def test_rematch_sparse():
     """Tests that sparse features may also be used to construct the kernels."""
     # Create SOAP features for a system
     desc = SOAP(

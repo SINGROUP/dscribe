@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,6 +14,7 @@ limitations under the License.
 """
 
 import numpy as np
+
 from dscribe.kernels.localsimilaritykernel import LocalSimilarityKernel
 
 
@@ -24,10 +24,10 @@ class REMatchKernel(LocalSimilarityKernel):
     the structure. More precisely, returns the similarity kernel K as:
 
     .. math::
-        \DeclareMathOperator*{\\argmax}{argmax}
-        K(A, B) &= \mathrm{Tr} \mathbf{P}^\\alpha \mathbf{C}(A, B)
+        \\DeclareMathOperator*{\\argmax}{argmax}
+        K(A, B) &= \\mathrm{Tr} \\mathbf{P}^\\alpha \\mathbf{C}(A, B)
 
-        \mathbf{P}^\\alpha &= \\argmax_{\mathbf{P} \in \mathcal{U}(N, N)} \sum_{ij} P_{ij} (1-C_{ij} +\\alpha \ln P_{ij})
+        \\mathbf{P}^\\alpha &= \\argmax_{\\mathbf{P} \\in \\mathcal{U}(N, N)} \\sum_{ij} P_{ij} (1-C_{ij} +\\alpha \\ln P_{ij})
 
     where the similarity between local atomic environments :math:`C_{ij}` has
     been calculated with the pairwise metric (e.g. linear, gaussian) defined by
@@ -52,7 +52,7 @@ class REMatchKernel(LocalSimilarityKernel):
         kernel_params=None,
         normalize_kernel=True,
     ):
-        """
+        r"""
         Args:
             alpha(float): Parameter controlling the entropic penalty. Values
                 close to zero approach the best-match solution and values

@@ -45,7 +45,7 @@ class CoulombMatrix: public DescriptorGlobal {
          * For creating feature vectors.
          */
         void create(
-            py::array_t<double> out, 
+            py::array_t<double> out,
             System &system,
             CellList cell_list,
             bool return_descriptor,

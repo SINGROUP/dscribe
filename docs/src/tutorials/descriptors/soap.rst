@@ -144,7 +144,7 @@ Periodic systems
 
 Crystals can also be SOAPed by simply setting :code:`periodic=True` in the SOAP
 constructor and ensuring that the :code:`ase.Atoms` objects have a unit cell
-and their periodic boundary conditions are set with the :code:`pbc`-option. 
+and their periodic boundary conditions are set with the :code:`pbc`-option.
 
 .. literalinclude:: ../../../../examples/soap.py
    :language: python

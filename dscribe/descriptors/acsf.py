@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -46,7 +45,7 @@ class ACSF(DescriptorLocal):
         sparse=False,
         dtype="float64",
     ):
-        """
+        r"""
         Args:
             r_cut (float): The smooth cutoff value in angstroms. This cutoff
                 value is used throughout the calculations for all symmetry

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
-cd ../tests
-export COVERAGE_FILE="../.coverage"
-coverage run -m --source="dscribe" pytest
+# Can be run from any directory. Extra arguments are passed on.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+uv run pytest "$@"

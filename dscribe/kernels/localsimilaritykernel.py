@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,9 +16,7 @@ limitations under the License.
 from abc import ABC, abstractmethod
 
 import numpy as np
-
 import sparse
-
 from sklearn.metrics.pairwise import pairwise_kernels
 
 
@@ -37,7 +34,7 @@ class LocalSimilarityKernel(ABC):
         kernel_params=None,
         normalize_kernel=True,
     ):
-        """
+        r"""
         Args:
             metric(string or callable): The pairwise metric used for
                 calculating the local similarity. Accepts any of the sklearn

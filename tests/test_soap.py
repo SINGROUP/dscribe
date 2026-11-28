@@ -1,26 +1,28 @@
-import pytest
-from pathlib import Path
 import itertools
+from pathlib import Path
+
 import numpy as np
+import pytest
 from ase import Atoms
 from conftest import (
-    assert_n_features,
-    assert_dtype,
-    assert_cell,
-    assert_no_system_modification,
-    assert_sparse,
     assert_basis,
-    assert_parallellization,
-    assert_symmetries,
+    assert_cell,
     assert_centers,
-    assert_periodic,
     assert_derivatives,
     assert_derivatives_exclude,
     assert_derivatives_include,
+    assert_dtype,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_parallellization,
+    assert_periodic,
+    assert_sparse,
+    assert_symmetries,
     get_simple_finite,
 )
-from dscribe.descriptors import SOAP
+from scipy.integrate import trapezoid
 
+from dscribe.descriptors import SOAP
 
 # =============================================================================
 # Utilities
@@ -868,7 +870,7 @@ def test_rbf_orthonormality():
     # Form the radial basis functions
     for n in range(n_max):
         for l in range(l_max + 1):
-            gto = np.zeros((nr))
+            gto = np.zeros(nr)
             rspace = np.linspace(0, r_cut + 5, nr)
             for k in range(n_max):
                 gto += betas[l, n, k] * rspace**l * np.exp(-alphas[l, k] * rspace**2)
@@ -880,7 +882,7 @@ def test_rbf_orthonormality():
     for l in range(l_max + 1):
         for i in range(n_max):
             for j in range(n_max):
-                overlap = np.trapezoid(
+                overlap = trapezoid(
                     rspace**2 * functions[i, l, :] * functions[j, l, :],
                     dx=(r_cut + 5) / nr,
                 )

@@ -1,30 +1,30 @@
-import math
 import copy
+import math
 
-import pytest
 import numpy as np
+import pytest
 from ase import Atoms, geometry
 from ase.build import bulk
-from dscribe.descriptors import MBTR
-
 from conftest import (
-    assert_n_features,
-    assert_dtype,
     assert_basis,
-    assert_no_system_modification,
-    assert_sparse,
-    assert_parallellization,
-    assert_symmetries,
     assert_derivatives,
-    assert_derivatives_include,
     assert_derivatives_exclude,
-    assert_systems,
-    assert_normalization,
+    assert_derivatives_include,
+    assert_dtype,
     assert_mbtr_location,
     assert_mbtr_location_exception,
     assert_mbtr_peak,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_normalization,
+    assert_parallellization,
+    assert_sparse,
+    assert_symmetries,
+    assert_systems,
     get_simple_finite,
 )
+
+from dscribe.descriptors import MBTR
 
 # =============================================================================
 # Utilities
@@ -721,8 +721,8 @@ def test_gaussian_distribution(normalize_gaussians):
 
     # Check against the analytical value
     prefactor = 1 / np.sqrt(2 * np.pi) if normalize_gaussians else 1
-    gaussian = (
-        lambda x, mean: 1 / std * prefactor * np.exp(-((x - mean) ** 2) / (2 * std**2))
+    gaussian = lambda x, mean: (
+        1 / std * prefactor * np.exp(-((x - mean) ** 2) / (2 * std**2))
     )
     assert np.allclose(peak1_y, 2 * gaussian(1, 1), rtol=0, atol=0.001)
     assert np.allclose(peak2_y, gaussian(8, 8), rtol=0, atol=0.001)
@@ -878,7 +878,6 @@ def test_periodic_supercell_similarity(setup):
 )
 def test_periodic_images_1(setup):
     """Tests that periodic images are handled correctly."""
-    decay = 1
     desc = MBTR(
         species=[1],
         periodic=True,

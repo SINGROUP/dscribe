@@ -50,7 +50,7 @@ SOAPGTO::SOAPGTO(
 }
 
 void SOAPGTO::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<int> centers,
@@ -60,7 +60,7 @@ void SOAPGTO::create(
 }
 
 void SOAPGTO::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> centers,
@@ -209,7 +209,7 @@ SOAPPolynomial::SOAPPolynomial(
 }
 
 void SOAPPolynomial::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<int> centers,
@@ -218,7 +218,7 @@ void SOAPPolynomial::create(
 {
 }
 void SOAPPolynomial::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> centers,
