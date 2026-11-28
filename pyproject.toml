@@ -112,8 +112,6 @@ environment = { MACOSX_DEPLOYMENT_TARGET = "10.13" }
 [tool.ruff]
 extend-exclude = [
     "dependencies",
-    # Built HTML docs of old versions
-    "docs/[0-9]*",
     # The tutorials embed these with fixed line ranges (literalinclude :lines:),
     # so automatic formatting would break the docs.
     "examples",

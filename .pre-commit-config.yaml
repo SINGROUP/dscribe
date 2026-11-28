@@ -1,5 +1,5 @@
 # Install the hooks with: uv run pre-commit install
-exclude: ^(dependencies/|docs/(?!src/)|examples/)
+exclude: ^(dependencies/|examples/)
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
