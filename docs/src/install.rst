@@ -1,7 +1,7 @@
 Installation
 ============
 The newest versions of the package are compatible with Python >= 3.10 (tested on
-3.10, 3.11, 3.12, 3.13 and 3.14). DScribe versions <= 2.1.x also support Python
+3.10, 3.11, 3.12, 3.13 and 3.14). DScribe versions <= 2.1.2 also support Python
 3.9, and versions <= 0.2.7 also support Python 2.7.
 
 pip
