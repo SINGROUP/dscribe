@@ -104,3 +104,6 @@ wheelhouse/
 uv.lock
 # Images written by the example scripts
 examples/visualization/*.png
+
+# Local benchmark results
+benchmarks/results/
