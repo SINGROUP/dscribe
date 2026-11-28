@@ -1,24 +1,26 @@
 import time
-import pytest
+
 import numpy as np
-from numpy.random import RandomState
+import pytest
 from conftest import (
-    assert_n_features,
-    assert_matrix_descriptor_exceptions,
-    assert_matrix_descriptor_sorted,
-    assert_matrix_descriptor_eigenspectrum,
-    assert_matrix_descriptor_random,
-    assert_no_system_modification,
-    assert_sparse,
-    assert_parallellization,
-    assert_symmetries,
     assert_derivatives,
-    assert_derivatives_include,
     assert_derivatives_exclude,
+    assert_derivatives_include,
+    assert_matrix_descriptor_eigenspectrum,
+    assert_matrix_descriptor_exceptions,
+    assert_matrix_descriptor_random,
+    assert_matrix_descriptor_sorted,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_parallellization,
+    assert_sparse,
+    assert_symmetries,
     get_complex_periodic,
-    get_simple_periodic,
     get_simple_finite,
+    get_simple_periodic,
 )
+from numpy.random import RandomState
+
 from dscribe.descriptors import CoulombMatrix
 
 
@@ -42,7 +44,7 @@ def cm_python(system, n_atoms_max, permutation, sigma=None):
         abs_values = np.absolute(eigenvalues)
         sorted_indices = np.argsort(abs_values)[::-1]
         eigenvalues = eigenvalues[sorted_indices]
-        padded = np.zeros((n_atoms_max))
+        padded = np.zeros(n_atoms_max)
         padded[:n] = eigenvalues
     else:
         if permutation == "sorted_l2":
@@ -197,7 +199,7 @@ def test_periodicity():
     bulk_system = get_simple_periodic()
     cm = desc.create(bulk_system)
     pos = bulk_system.get_positions()
-    assumed = 1 * 1 / np.linalg.norm((pos[0] - pos[1]))
+    assumed = 1 * 1 / np.linalg.norm(pos[0] - pos[1])
     assert cm[1] == assumed
 
 

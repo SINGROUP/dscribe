@@ -38,7 +38,7 @@ CoulombMatrix::CoulombMatrix(
 }
 
 void CoulombMatrix::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     System &system,
     CellList cell_list,
     bool return_descriptor,

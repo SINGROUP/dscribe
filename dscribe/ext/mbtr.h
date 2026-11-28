@@ -52,7 +52,7 @@ class MBTR {
         vector<map<string, vector<double>>> getK3Local(const vector<int> &indices, const vector<int> &Z, const vector<vector<double>> &distances, const vector<vector<int>> &neighbours, const string &geomFunc, const string &weightFunc, const map<string, double> &parameters, double min, double max, double sigma, int n);
         vector<double> gaussian(double center, double weight, double start, double dx, double sigmasqrt2, int n);
         vector<double> xgaussian(double center, double weight, double start, double dx, double sigma, int n);
-        
+
     private:
         const map<int,int> atomicNumberToIndexMap;
         const int interactionLimit;

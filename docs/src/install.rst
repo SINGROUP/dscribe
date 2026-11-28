@@ -1,7 +1,8 @@
 Installation
 ============
-The newest versions of the package are compatible with Python >= 3.8 (tested on
-3.8, 3.9, 3.9, 3.10 and 3.11). DScribe versions <= 0.2.7 also support Python 2.7.
+The newest versions of the package are compatible with Python >= 3.10 (tested on
+3.10, 3.11, 3.12, 3.13 and 3.14). DScribe versions <= 2.1.x also support Python
+3.9, and versions <= 0.2.7 also support Python 2.7.
 
 pip
 ---
@@ -14,9 +15,10 @@ The latest stable release is available through pip:
 Since version 2.0.1, `wheel distributions
 <https://packaging.python.org/en/latest/guides/distributing-packages-using-setuptools/#wheels>`_
 are available for several platforms using `cibuildwheel
-<https://github.com/pypa/cibuildwheel>`_. For more exotic platforms a
-source distribution is available, but this will require a compilation step
-during installation.
+<https://github.com/pypa/cibuildwheel>`_: Linux (x86_64 and aarch64, both
+glibc and musl), macOS (Intel and Apple Silicon) and Windows (x86 and x86_64). For
+other platforms a source distribution is available, but this will require a
+compilation step during installation.
 
 conda
 -----
@@ -49,8 +51,8 @@ Common issues
 -------------
  - **fatal error: pybind11/pybind11.h: No such file or directory**: The package
    depends on pybind11 which is used for communication between python and the
-   C++ extensions. Although pybind11 is specified as a requirement in setup.py,
-   you may experience issues in pip correctly finding it. In this case you will
+   C++ extensions. Although pybind11 is specified as a build requirement in
+   pyproject.toml, you may experience issues in pip correctly finding it. In this case you will
    need to install pybind11 before attempting to install dscribe by using the
    following command:
 
@@ -61,12 +63,12 @@ Common issues
  - **fatal error: Python.h: No such file or directory**: The package depends on
    C/C++ extensions that are compiled during the setup. For the compilation to
    work you will need to install the *pythonX.X-dev*-package, where X.X is the
-   python version you use to run dscribe. E.g. for python 3.7 on Ubuntu this
+   python version you use to run dscribe. E.g. for python 3.12 on Ubuntu this
    package could be installed with:
 
    .. code-block:: sh
 
-       sudo apt install python3.7-dev
+       sudo apt install python3.12-dev
 
  - **Installation errors on MacOS**: The package depends on C++ extensions that
    are compiled during the setup. If experiencing problems with setup on MacOS,
@@ -77,14 +79,14 @@ Common issues
 
        xcode-select --install
 
- - **Missing headers when installing via pip on MacOS**: When installing the 
+ - **Missing headers when installing via pip on MacOS**: When installing the
    package via :code:`pip`, the package needs to compile some additional headers.
    Your MacOS might not have the necessary header files. One option is to use :code:`g++`
    installed via homebrew :code:`brew install gcc`. Assuming your homebrew install folder
-   is :code:`<homebrew>` (usually this is :code:`/opt/homebrew`). Check which compiler is used 
+   is :code:`<homebrew>` (usually this is :code:`/opt/homebrew`). Check which compiler is used
    by your build system, this will usually be visible in the error log when installing
    dscribe via pip. Assuming the build system uses the c++
-   compiler and you installed :code:`c++13` with brew, alias the homebrew compiler :code:`alias c++=<homebrew>/bin/c++-13`. Specify the 
+   compiler and you installed :code:`c++13` with brew, alias the homebrew compiler :code:`alias c++=<homebrew>/bin/c++-13`. Specify the
    necessary includes before invoking pip, as follows (the exact paths might be different on your system):
 
    .. code-block:: sh

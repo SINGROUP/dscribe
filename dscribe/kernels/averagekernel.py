@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,6 +14,7 @@ limitations under the License.
 """
 
 import numpy as np
+
 from dscribe.kernels.localsimilaritykernel import LocalSimilarityKernel
 
 
@@ -24,7 +24,7 @@ class AverageKernel(LocalSimilarityKernel):
     returns the similarity kernel K as:
 
     .. math::
-        K(A, B) = \\frac{1}{N M}\sum_{ij} C_{ij}(A, B)
+        K(A, B) = \\frac{1}{N M}\\sum_{ij} C_{ij}(A, B)
 
     where :math:`N` is the number of atoms in structure :math:`A`, :math:`M` is
     the number of atoms in structure :math:`B` and the similarity between local

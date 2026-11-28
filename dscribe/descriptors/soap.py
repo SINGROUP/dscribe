@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,20 +13,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-from warnings import warn
-
-import numpy as np
-
-from scipy.special import gamma
-from scipy.linalg import sqrtm, inv
-
-from ase import Atoms
-import ase.geometry.cell
 import ase.data
+import ase.geometry.cell
+import numpy as np
+from ase import Atoms
+from scipy.linalg import inv, sqrtm
+from scipy.special import gamma
 
-from dscribe.utils.species import get_atomic_numbers
-from dscribe.descriptors.descriptorlocal import DescriptorLocal
 import dscribe.ext
+from dscribe.descriptors.descriptorlocal import DescriptorLocal
 
 
 class SOAP(DescriptorLocal):
@@ -78,8 +72,8 @@ class SOAP(DescriptorLocal):
                 atomic density.
             rbf (str): The radial basis functions to use. The available options are:
 
-                * ``"gto"``: Spherical gaussian type orbitals defined as :math:`g_{nl}(r) = \sum_{n'=1}^{n_\mathrm{max}}\,\\beta_{nn'l} r^l e^{-\\alpha_{n'l}r^2}`
-                * ``"polynomial"``: Polynomial basis defined as :math:`g_{n}(r) = \sum_{n'=1}^{n_\mathrm{max}}\,\\beta_{nn'} (r-r_\mathrm{cut})^{n'+2}`
+                * ``"gto"``: Spherical gaussian type orbitals defined as :math:`g_{nl}(r) = \\sum_{n'=1}^{n_\\mathrm{max}}\\,\\beta_{nn'l} r^l e^{-\\alpha_{n'l}r^2}`
+                * ``"polynomial"``: Polynomial basis defined as :math:`g_{n}(r) = \\sum_{n'=1}^{n_\\mathrm{max}}\\,\\beta_{nn'} (r-r_\\mathrm{cut})^{n'+2}`
 
             weighting (dict): Contains the options which control the
                 weighting of the atomic density. Leave unspecified if
@@ -89,7 +83,7 @@ class SOAP(DescriptorLocal):
                 * ``"function"``: The weighting function to use. The
                   following are currently supported:
 
-                    * ``"poly"``: :math:`w(r) = \left\{ \\begin{array}{ll} c(1 + 2 (\\frac{r}{r_0})^{3} -3 (\\frac{r}{r_0})^{2}))^{m}, \\ \\text{for}\\ r \\leq r_0\\\\ 0, \\ \\text{for}\\ r > r_0 \end{array}\\right.`
+                    * ``"poly"``: :math:`w(r) = \\left\\{ \\begin{array}{ll} c(1 + 2 (\\frac{r}{r_0})^{3} -3 (\\frac{r}{r_0})^{2}))^{m}, \\ \\text{for}\\ r \\leq r_0\\\\ 0, \\ \\text{for}\\ r > r_0 \\end{array}\\right.`
 
                       This function goes exactly to zero at :math:`r=r_0`. If
                       you do not explicitly provide ``r_cut`` in the
@@ -140,8 +134,8 @@ class SOAP(DescriptorLocal):
                 Valid options are:
 
                     * ``"off"``: No averaging.
-                    * ``"inner"``: Averaging over sites before summing up the magnetic quantum numbers: :math:`p_{nn'l}^{Z_1,Z_2} \sim \sum_m (\\frac{1}{n} \sum_i c_{nlm}^{i, Z_1})^{*} (\\frac{1}{n} \sum_i c_{n'lm}^{i, Z_2})`
-                    * ``"outer"``: Averaging over the power spectrum of different sites: :math:`p_{nn'l}^{Z_1,Z_2} \sim \\frac{1}{n} \sum_i \sum_m (c_{nlm}^{i, Z_1})^{*} (c_{n'lm}^{i, Z_2})`
+                    * ``"inner"``: Averaging over sites before summing up the magnetic quantum numbers: :math:`p_{nn'l}^{Z_1,Z_2} \\sim \\sum_m (\\frac{1}{n} \\sum_i c_{nlm}^{i, Z_1})^{*} (\\frac{1}{n} \\sum_i c_{n'lm}^{i, Z_2})`
+                    * ``"outer"``: Averaging over the power spectrum of different sites: :math:`p_{nn'l}^{Z_1,Z_2} \\sim \\frac{1}{n} \\sum_i \\sum_m (c_{nlm}^{i, Z_1})^{*} (c_{n'lm}^{i, Z_2})`
             compression (dict): Contains the options which specify the feature compression to apply.
                 Applying compression can slightly reduce the accuracy of models trained on the feature
                 representation but can also dramatically reduce the size of the feature vector
@@ -155,7 +149,7 @@ class SOAP(DescriptorLocal):
                         below for details). It is still possible when using this option to construct a feature
                         vector that distinguishes between elements by supplying element-specific weighting under
                         "species_weighting", see below.
-                      * ``"mu1nu1"``: Implements the mu=1, nu=1 feature compression scheme from Darby et al.: :math:`p_{inn'l}^{Z_1,Z_2} \sum_m (c_{nlm}^{i, Z_1})^{*} (\sum_z c_{n'lm}^{i, z})`.
+                      * ``"mu1nu1"``: Implements the mu=1, nu=1 feature compression scheme from Darby et al.: :math:`p_{inn'l}^{Z_1,Z_2} \\sum_m (c_{nlm}^{i, Z_1})^{*} (\\sum_z c_{n'lm}^{i, z})`.
                         In other words, each coefficient for each species is multiplied by a "species-mu2" sum over the corresponding set of coefficients for all other species.
                         If this option is selected, features are generated for each center, but the number of features (the size of each feature vector) scales linearly rather than
                         quadratically with the number of elements in the system.
@@ -195,8 +189,8 @@ class SOAP(DescriptorLocal):
         supported_dtype = set(("float32", "float64"))
         if dtype not in supported_dtype:
             raise ValueError(
-                "Invalid output data type '{}' given. Please use "
-                "one of the following: {}".format(dtype, supported_dtype)
+                f"Invalid output data type '{dtype}' given. Please use "
+                f"one of the following: {supported_dtype}"
             )
         super().__init__(periodic=periodic, sparse=sparse, dtype=dtype)
 
@@ -214,18 +208,18 @@ class SOAP(DescriptorLocal):
         supported_rbf = {"gto", "polynomial"}
         if rbf not in supported_rbf:
             raise ValueError(
-                "Invalid radial basis function of type '{}' given. Please use "
-                "one of the following: {}".format(rbf, supported_rbf)
+                f"Invalid radial basis function of type '{rbf}' given. Please use "
+                f"one of the following: {supported_rbf}"
             )
         if n_max < 1:
             raise ValueError(
-                "Must have at least one radial basis function.n_max={}".format(n_max)
+                f"Must have at least one radial basis function.n_max={n_max}"
             )
         supported_average = set(("off", "inner", "outer"))
         if average not in supported_average:
             raise ValueError(
-                "Invalid average mode '{}' given. Please use "
-                "one of the following: {}".format(average, supported_average)
+                f"Invalid average mode '{average}' given. Please use "
+                f"one of the following: {supported_average}"
             )
 
         if not (weighting or r_cut):
@@ -242,7 +236,7 @@ class SOAP(DescriptorLocal):
                 if func not in weighting_functions:
                     raise ValueError(
                         "Weighting function not implemented. Please choose "
-                        "among one of the following {}".format(weighting_functions)
+                        f"among one of the following {weighting_functions}"
                     )
                 r0 = weighting.get("r0")
                 if r0 is None or r0 <= 0:
@@ -290,11 +284,11 @@ class SOAP(DescriptorLocal):
 
         # Test l_max
         if l_max < 0:
-            raise ValueError("l_max cannot be negative. l_max={}".format(l_max))
+            raise ValueError(f"l_max cannot be negative. l_max={l_max}")
         elif l_max > 20:
             raise ValueError(
                 "The maximum available l_max for SOAP is currently 20, you have"
-                " requested l_max={}".format(l_max)
+                f" requested l_max={l_max}"
             )
 
         self._r_cut = float(r_cut)
@@ -595,9 +589,7 @@ class SOAP(DescriptorLocal):
         """
         methods = {"numerical", "analytical", "auto"}
         if method not in methods:
-            raise ValueError(
-                "Invalid method specified. Please choose from: {}".format(methods)
-            )
+            raise ValueError(f"Invalid method specified. Please choose from: {methods}")
         if method == "numerical":
             return method
 
@@ -869,19 +861,19 @@ class SOAP(DescriptorLocal):
         mode = value.get("mode", "off")
         if mode not in supported_modes:
             raise ValueError(
-                "Invalid compression mode '{}' given. Please use "
-                "one of the following: {}".format(mode, supported_modes)
+                f"Invalid compression mode '{mode}' given. Please use "
+                f"one of the following: {supported_modes}"
             )
 
         # Check species weighting
         species_weighting = value.get("species_weighting")
         if species_weighting is None:
-            self._species_weights = np.ones((self.n_elements))
+            self._species_weights = np.ones(self.n_elements)
         else:
             if not isinstance(species_weighting, dict):
                 raise ValueError(
-                    "Invalid species weighting '{}' given. Species weighting must "
-                    "be either None or a dict.".format(value)
+                    f"Invalid species weighting '{value}' given. Species weighting must "
+                    "be either None or a dict."
                 )
 
             if len(species_weighting) != self.n_elements:
@@ -901,8 +893,8 @@ class SOAP(DescriptorLocal):
                 if isinstance(specie, (int, np.integer)):
                     if specie <= 0:
                         raise ValueError(
-                            "Species weighting {} contained a zero or negative "
-                            "atomic number.".format(species_weighting)
+                            f"Species weighting {species_weighting} contained a zero or negative "
+                            "atomic number."
                         )
                     species_weights.append((species_weighting[specie], specie))
                 else:
@@ -963,14 +955,14 @@ class SOAP(DescriptorLocal):
                 try:
                     specie = ase.data.atomic_numbers[specie]
                 except KeyError:
-                    raise ValueError("Invalid chemical species: {}".format(specie))
+                    raise ValueError(f"Invalid chemical species: {specie}")
             numbers.append(specie)
 
         # See if species defined
         for number in numbers:
             if number not in self._atomic_number_set:
                 raise ValueError(
-                    "Atomic number {} was not specified in the species.".format(number)
+                    f"Atomic number {number} was not specified in the species."
                 )
 
         # Change into internal indexing

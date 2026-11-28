@@ -80,7 +80,7 @@ std::unordered_map<int, int> count_unique(py::array_t<int> &input_array);
 /**
  * Used to periodically extend an atomic system in order to take into account
  * periodic copies beyond the given unit cell.
- * 
+ *
  * @param positions Cartesian positions of the original system.
  * @param atomic_numbers Atomic numbers of the original system.
  * @param cell Unit cell of the original system.

@@ -102,7 +102,7 @@ inline int ACSF::get_number_of_features() const
 }
 
 void ACSF::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> centers,
@@ -112,7 +112,7 @@ void ACSF::create(
 }
 
 void ACSF::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<int> centers,
@@ -120,9 +120,9 @@ void ACSF::create(
 )
 {
     auto out_mu = out.mutable_unchecked<2>();
-    auto centers_u = centers.unchecked<1>(); 
-    auto positions_u = positions.unchecked<2>(); 
-    auto atomic_numbers_u = atomic_numbers.unchecked<1>(); 
+    auto centers_u = centers.unchecked<1>();
+    auto positions_u = positions.unchecked<2>();
+    auto atomic_numbers_u = atomic_numbers.unchecked<1>();
 
     // Loop through centers
     const int n_centers = centers.shape(0);

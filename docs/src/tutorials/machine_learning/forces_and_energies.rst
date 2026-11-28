@@ -137,4 +137,3 @@ The plots look something like this:
    :alt: Lennard-Jones energies
    :align: center
    :width: 90%
-

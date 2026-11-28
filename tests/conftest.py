@@ -1,13 +1,23 @@
-import math
 import itertools
+import math
+import os
+
+# The example scripts run by test_examples.py call plt.show(). With an
+# interactive backend (e.g. on macOS and Windows, including CI runners) that
+# blocks until the windows are closed, so use the non-interactive Agg backend
+# unless another one is requested explicitly. This has to happen before
+# matplotlib is imported.
+os.environ.setdefault("MPLBACKEND", "Agg")
+
 import numpy as np
-import sparse
 import pytest
 import scipy
 import scipy.stats
-from scipy.signal import find_peaks
+import sparse
 from ase import Atoms
-from ase.build import molecule, bulk
+from ase.build import bulk, molecule
+from scipy.signal import find_peaks
+
 from dscribe.descriptors.descriptorlocal import DescriptorLocal
 
 """

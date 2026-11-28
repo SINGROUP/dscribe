@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,7 +14,6 @@ limitations under the License.
 """
 
 import numpy as np
-
 from ase import Atoms
 
 from dscribe.core import System
@@ -75,8 +73,8 @@ class SineMatrix(DescriptorMatrix):
         for s in system:
             if len(s) > self.n_atoms_max:
                 raise ValueError(
-                    "One of the given systems has more atoms ({}) than allowed "
-                    "by n_atoms_max ({}).".format(len(s), self.n_atoms_max)
+                    f"One of the given systems has more atoms ({len(s)}) than allowed "
+                    f"by n_atoms_max ({self.n_atoms_max})."
                 )
         inp = [(i_sys,) for i_sys in system]
 
@@ -114,9 +112,7 @@ class SineMatrix(DescriptorMatrix):
         try:
             B_inv = system.get_cell_inverse()
         except Exception:
-            raise ValueError(
-                "The given system has a non-invertible cell matrix: {}.".format(B)
-            )
+            raise ValueError(f"The given system has a non-invertible cell matrix: {B}.")
 
         # Difference vectors as a 3D tensor
         diff_tensor = system.get_displacement_tensor()

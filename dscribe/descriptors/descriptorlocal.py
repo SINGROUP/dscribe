@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -31,9 +30,7 @@ class DescriptorLocal(Descriptor):
         """
         methods = {"numerical", "auto"}
         if method not in methods:
-            raise ValueError(
-                "Invalid method specified. Please choose from: {}".format(methods)
-            )
+            raise ValueError(f"Invalid method specified. Please choose from: {methods}")
         if method == "auto":
             method = "numerical"
         return method

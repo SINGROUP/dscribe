@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,26 +13,26 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-import sys
 import math
+import sys
 
+import ase.data
 import numpy as np
 import scipy.spatial.distance
-from sklearn.preprocessing import normalize
 import sparse
 from ase import Atoms
-import ase.data
+from sklearn.preprocessing import normalize
 
+import dscribe.utils.geometry
 from dscribe.core import System
+from dscribe.descriptors.descriptorlocal import DescriptorLocal
 from dscribe.descriptors.mbtr import (
     check_geometry,
-    check_weighting,
     check_grid,
+    check_weighting,
     k1_geometry_functions,
 )
-from dscribe.descriptors.descriptorlocal import DescriptorLocal
 from dscribe.ext import MBTRWrapper
-import dscribe.utils.geometry
 
 
 class LMBTR(DescriptorLocal):
@@ -67,7 +66,7 @@ class LMBTR(DescriptorLocal):
         sparse=False,
         dtype="float64",
     ):
-        """
+        r"""
         Args:
             geometry (dict): Setup the geometry function.
                 For example::
@@ -432,8 +431,8 @@ class LMBTR(DescriptorLocal):
                     i_len = len(system)
                     if i >= i_len or i < 0:
                         raise ValueError(
-                            "The provided index {} is not valid for the system "
-                            "with {} atoms.".format(i, i_len)
+                            f"The provided index {i} is not valid for the system "
+                            f"with {i_len} atoms."
                         )
                     indices_k2.append(i)
                     indices_k3.append(i)
@@ -489,7 +488,7 @@ class LMBTR(DescriptorLocal):
         return result
 
     def get_number_of_features(self):
-        """Used to inquire the final number of features that this descriptor
+        r"""Used to inquire the final number of features that this descriptor
         will have.
 
         The number of features for the LMBTR is calculated as follows:
@@ -794,7 +793,7 @@ class LMBTR(DescriptorLocal):
         n_elem = self.n_elements
         n_loc = len(indices)
         k3 = sparse.DOK(
-            (n_loc, int((n_elem * (3 * n_elem - 1) * n / 2))), dtype=self.dtype
+            (n_loc, int(n_elem * (3 * n_elem - 1) * n / 2)), dtype=self.dtype
         )
 
         for i_loc, k3_map in enumerate(k3_list):
@@ -848,8 +847,8 @@ class LMBTR(DescriptorLocal):
         k = len(species)
         if k is not self.k:
             raise ValueError(
-                "Cannot retrieve the location for {}, as the term k={} has not "
-                "been specified.".format(species, k)
+                f"Cannot retrieve the location for {species}, as the term k={k} has not "
+                "been specified."
             )
 
         # Change chemical elements into atomic numbers

@@ -83,7 +83,7 @@ void MBTR::getK2(py::array_t<double> &descriptor, py::array_t<double> &derivativ
             if (i >= this->interactionLimit && j >= this->interactionLimit) {
                 continue;
             }
-                
+
             // Distance vector between atom pair (i,j) and its length
             vector<double> dist_vec{ positions[i][0] - positions[j][0],
                                     positions[i][1] - positions[j][1],
@@ -188,7 +188,7 @@ void MBTR::getK2(py::array_t<double> &descriptor, py::array_t<double> &derivativ
             if (return_derivatives) {
                 // Calculate x*gaussian distribution.
                 vector<double> xgauss = xgaussian(geom, weight, start, dx, sigma, n);
-                
+
                 // Add derivative contribution to derivatives that it affects.
                 // Derivatives are antisymmetric.
                 for (int dim = 0; dim < 3; ++dim) {
@@ -203,7 +203,7 @@ void MBTR::getK2(py::array_t<double> &descriptor, py::array_t<double> &derivativ
                         if (j < this->interactionLimit) {
                             derivatives_mu(j, dim, begin+index) -= gauss_d;
                         }
-                    }                        
+                    }
                 }
             }
         }
@@ -257,25 +257,25 @@ void MBTR::getK3(py::array_t<double> &descriptor, py::array_t<double> &derivativ
                 vector<double> r_jk{ positions[j][0] - positions[k][0],
                                     positions[j][1] - positions[k][1],
                                     positions[j][2] - positions[k][2]};
-                
+
                 // Distances
                 double d_ji = distances[j][i];
                 double d_ik = distances[i][k];
                 double d_jk = distances[j][k];
-                
+
                 // Calculate geometry value and its derivatives.
                 // "angle" is not supported because it is not differentiable.
                 double geom;
                 vector<vector<double>> geom_d(3);
                 if (geomFunc == "cosine") {
                     // geom = k3GeomCosine(i, j, k, distances);
-                    
+
                     double num = d_ji*d_ji + d_jk*d_jk - d_ik*d_ik;  // Numerator
                     double den = d_jk*d_ji;                          // Denumerator
-                    
+
                     double cosine = 0.5*num/den;
                     geom = std::max(-1.0, std::min(cosine, 1.0));
-                    
+
                     if (return_derivatives) {
                         for (int dim = 0; dim < 3; ++dim) {
                             double num_d_i = 2.0*(-r_ji[dim] - r_ik[dim]);
@@ -285,7 +285,7 @@ void MBTR::getK3(py::array_t<double> &descriptor, py::array_t<double> &derivativ
                             double den_d_i = -d_jk/d_ji*r_ji[dim];
                             double den_d_j =  d_ji/d_jk*r_jk[dim] + d_jk/d_ji*r_ji[dim];
                             double den_d_k = -d_ji/d_jk*r_jk[dim];
-                            
+
                             geom_d[0].push_back(0.5*(num_d_i*den - num*den_d_i)/(den*den));
                             geom_d[1].push_back(0.5*(num_d_j*den - num*den_d_j)/(den*den));
                             geom_d[2].push_back(0.5*(num_d_k*den - num*den_d_k)/(den*den));
@@ -410,7 +410,7 @@ void MBTR::getK3(py::array_t<double> &descriptor, py::array_t<double> &derivativ
                 if (return_derivatives) {
                     // Calculate x*gaussian distribution.
                     vector<double> xgauss = xgaussian(geom, weight, start, dx, sigma, n);
-                    
+
                     vector<int> atom_indices{i, j, k};
                     for (int a = 0; a < 3; ++a) {
                         int atom = atom_indices[a];
@@ -461,7 +461,7 @@ inline vector<double> MBTR::xgaussian(double center, double weight, double start
     double c1 = center*weight*1.0/2.0;
     double c2 = weight*sigma/sqrt(2.0*PI);
     double c3 = 2.0*sigma*sigma;
-    
+
     // We first calculate the cumulative distibution function for
     // x*gaussian distribution
     // The first term is almost identical cdf of gaussian distribution,
@@ -823,4 +823,3 @@ vector<map<string, vector<double>>> MBTR::getK3Local(const vector<int> &indices,
     }
     return k3Maps;
 }
-

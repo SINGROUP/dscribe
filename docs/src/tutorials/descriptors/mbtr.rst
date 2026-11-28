@@ -138,7 +138,7 @@ Finite systems
 ~~~~~~~~~~~~~~
 For finite systems we have to specify :code:`periodic=False` in the constructor. Finite
 systems can not have Valle-Oganov normalization, and an exception is raised if that is
-given. The need to apply weighting depends on the size of the system: for small 
+given. The need to apply weighting depends on the size of the system: for small
 systems, such as small molecules, the benefits are small. However for larger systems,
 such as clusters and bigger molecules, adding weighting will help in removing
 "noise" coming from atom combinations that are physically very far apart and do
@@ -187,7 +187,7 @@ The different normalization options provided in the MBTR constructor are:
    the given system cell. This form of normalization does also make the output
    for different crystal supercells equal, but does not equalize the norm of
    different k-terms.
- * **"valle_oganov"**: Normalization of Valle-Oganov descriptor is applied. 
+ * **"valle_oganov"**: Normalization of Valle-Oganov descriptor is applied.
    Each pair in :math:`k=2` is multiplied by :math:`V/4\pi N_{A}N_{B}`, where `V`
    is the volume of the current system and :math:`N_{A}` and :math:`N_{B}` are the
    numbers of each of the pair's elements in the cell. This normalization chosen
@@ -262,4 +262,3 @@ of the original cell are involved in forming the pair or triple.
 .. bibliography:: ../../references.bib
    :style: unsrt
    :filter: docname in docnames
-

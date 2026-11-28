@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,4 +13,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
 from dscribe.core.system import System
+
+try:
+    __version__ = version("dscribe")
+except PackageNotFoundError:  # pragma: no cover - running from a source tree
+    __version__ = "unknown"
+
+__all__ = [
+    "System",
+    "__version__",
+]

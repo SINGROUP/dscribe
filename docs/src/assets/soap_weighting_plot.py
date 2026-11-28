@@ -1,16 +1,15 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
-
-fig, (ax1, ax2, ax3) = plt.subplots(3, 1, sharex=True, figsize=(8,12))
+fig, (ax1, ax2, ax3) = plt.subplots(3, 1, sharex=True, figsize=(8, 12))
 
 # Plot pow with different settings
 t = 1e-2
 r_cut = 5
 settings = [
-    [2, r_cut/(1/t*(1-t)) ** (1 / 2), 1],
-    [4, r_cut/(1/t*(1-t)) ** (1 / 4), 1],
-    [8, r_cut/(1/t*(1-t)) ** (1 / 8), 1],
+    [2, r_cut / (1 / t * (1 - t)) ** (1 / 2), 1],
+    [4, r_cut / (1 / t * (1 - t)) ** (1 / 4), 1],
+    [8, r_cut / (1 / t * (1 - t)) ** (1 / 8), 1],
 ]
 rmin = 0
 rmax = 5.2
@@ -21,14 +20,14 @@ for setting in settings:
     d = c
     r = np.arange(rmin, rmax, 0.01)
     polym = c / (d + (r / r0) ** m)
-    ax2.plot(r, polym, label="m = {}, r0 = {:.3}, c = d = {}".format(m, r0, c))
-ax2.axvline(r_cut, color='k', linestyle='--')
+    ax2.plot(r, polym, label=f"m = {m}, r0 = {r0:.3}, c = d = {c}")
+ax2.axvline(r_cut, color="k", linestyle="--")
 ax2.text(
-    r_cut*0.99,
+    r_cut * 0.99,
     0.5,
     "r_cut inferred from threshold",
-    verticalalignment='center',
-    horizontalalignment='right',
+    verticalalignment="center",
+    horizontalalignment="right",
     rotation="vertical",
 )
 ax2.set_title("pow")
@@ -48,17 +47,17 @@ for setting in settings:
     poly3m = []
     for ri in r:
         if ri < r0:
-            poly3m.append(c*(1 + 2 * (ri / r0) ** 3 - 3 * (ri / r0) ** 2) ** m)
+            poly3m.append(c * (1 + 2 * (ri / r0) ** 3 - 3 * (ri / r0) ** 2) ** m)
         else:
             poly3m.append(0)
-    ax1.plot(r, poly3m, label="m = {}, r0 = {}, c={}".format(m, r0, c))
-ax1.axvline(r_cut, color='k', linestyle='--')
+    ax1.plot(r, poly3m, label=f"m = {m}, r0 = {r0}, c={c}")
+ax1.axvline(r_cut, color="k", linestyle="--")
 ax1.text(
-    r_cut*0.99,
+    r_cut * 0.99,
     0.5,
-    "r_cut inferred from r0".format(t),
-    verticalalignment='center',
-    horizontalalignment='right',
+    "r_cut inferred from r0",
+    verticalalignment="center",
+    horizontalalignment="right",
     rotation="vertical",
 )
 ax1.set_title("poly")
@@ -67,24 +66,24 @@ ax1.set_ylabel("w(r)")
 
 # Plot exp with different settings
 settings = [
-    [r_cut/np.log(1/t - 0), 1, 0],
-    [r_cut/np.log(10/t - 9), 10, 9],
-    [r_cut/np.log(100/t - 99), 100, 99],
+    [r_cut / np.log(1 / t - 0), 1, 0],
+    [r_cut / np.log(10 / t - 9), 10, 9],
+    [r_cut / np.log(100 / t - 99), 100, 99],
 ]
 for setting in settings:
     r = np.arange(rmin, rmax, 0.01)
     r0 = setting[0]
     c = setting[1]
     d = setting[2]
-    exp = c/(d + np.exp(r/r0))
-    ax3.plot(r, exp, label="r0={:.3}, c={}, d={}".format(r0, c, d))
-ax3.axvline(r_cut, color='k', linestyle='--')
+    exp = c / (d + np.exp(r / r0))
+    ax3.plot(r, exp, label=f"r0={r0:.3}, c={c}, d={d}")
+ax3.axvline(r_cut, color="k", linestyle="--")
 ax3.text(
-    r_cut*0.99,
+    r_cut * 0.99,
     0.5,
     "r_cut inferred from threshold",
-    verticalalignment='center',
-    horizontalalignment='right',
+    verticalalignment="center",
+    horizontalalignment="right",
     rotation="vertical",
 )
 ax3.set_title("exp")

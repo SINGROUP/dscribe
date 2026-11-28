@@ -1,9 +1,9 @@
-import re
 import os
+import re
 
 coding_text = "# -*- coding: utf-8 -*-\n"
-coding_re = "^"+re.escape(coding_text)
-copyright_re = ("\"\"\"\nCopyright 2019 DScribe developers\n")
+coding_re = "^" + re.escape(coding_text)
+copyright_re = '"""\nCopyright 2019 DScribe developers\n'
 copyright_text = """\"\"\"Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,7 +35,6 @@ def crawl():
             for f in files:
                 filename = os.path.join(path, f)
                 if match_func(f):
-
                     with open(filename, "r+") as fh:
                         text = fh.read()
 
@@ -57,5 +56,6 @@ def crawl():
                         fh.seek(0)
                         fh.write(text)
                         fh.truncate()
+
 
 crawl()

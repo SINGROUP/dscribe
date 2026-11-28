@@ -1920,7 +1920,7 @@ void soapGeneral(
     double* minExp = totrs;
     double* pluExp = totrs;
     double* C = (double*) malloc(2*sd*(lMax+1)*(lMax+1)*nMax);
-    
+
     // Initialize arrays for storing the C coefficients.
     int nCoeffs = 2*(lMax+1)*(lMax+1)*nMax*Nt;
     int nCompressionCoeffs = 0;
@@ -2002,7 +2002,7 @@ void soapGeneral(
 
                 getC(C, ws, rw2, gss, summed, rCut, lMax, rsize, nMax, nCenters, nNeighbours, eta, weights);
                 accumC(Cs, C, lMax, nMax, j, i, nCoeffs);
-            
+
                 free(Flir);
                 free(Ylmi);
                 free(summed);
@@ -2034,7 +2034,7 @@ void soapGeneral(
 
             getC(C, ws, rw2, gss, summed, rCut, lMax, rsize, nMax, nCenters, nNeighbours, eta, weights);
             accumC(Cs, C, lMax, nMax, 0, i, nCoeffs);
-            
+
             free(Flir);
             free(Ylmi);
             free(summed);

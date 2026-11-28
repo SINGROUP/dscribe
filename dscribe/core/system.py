@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,9 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-from ase import Atoms
 import ase.geometry
 import numpy as np
+from ase import Atoms
+
 import dscribe.utils.geometry
 
 
@@ -47,23 +47,26 @@ class System(Atoms):
         wyckoff_positions=None,
         equivalent_atoms=None,
     ):
+        # Arguments are passed by keyword, and the calculator is attached
+        # separately: ASE 3.30 removed the `calculator` argument from
+        # Atoms.__init__, which shifted all later positional arguments.
         super().__init__(
-            symbols,
-            positions,
-            numbers,
-            tags,
-            momenta,
-            masses,
-            magmoms,
-            charges,
-            scaled_positions,
-            cell,
-            pbc,
-            celldisp,
-            constraint,
-            calculator,
-            info,
+            symbols=symbols,
+            positions=positions,
+            numbers=numbers,
+            tags=tags,
+            momenta=momenta,
+            masses=masses,
+            magmoms=magmoms,
+            charges=charges,
+            scaled_positions=scaled_positions,
+            cell=cell,
+            pbc=pbc,
+            celldisp=celldisp,
+            constraint=constraint,
+            info=info,
         )
+        self.calc = calculator
 
         self.wyckoff_positions = wyckoff_positions
         self.equivalent_atoms = equivalent_atoms
@@ -93,7 +96,7 @@ class System(Atoms):
             pbc=atoms.get_pbc(),
             celldisp=atoms.get_celldisp(),
             constraint=constraints,
-            calculator=atoms.get_calculator(),
+            calculator=atoms.calc,
             info=atoms.info,
         )
 
@@ -189,7 +192,7 @@ class System(Atoms):
 
         .. math::
 
-            A_{ij} = \lvert \mathbf{r}_i - \mathbf{r}_j \\rvert
+            A_{ij} = \\lvert \\mathbf{r}_i - \\mathbf{r}_j \\rvert
 
         For periodic systems the distance of an atom from itself is the
         smallest displacement of an atom from one of it's periodic copies, and
@@ -231,7 +234,7 @@ class System(Atoms):
 
         .. math::
 
-            A_{ij} = \\frac{1}{\lvert \mathbf{r}_i - \mathbf{r}_j \\rvert }
+            A_{ij} = \\frac{1}{\\lvert \\mathbf{r}_i - \\mathbf{r}_j \\rvert }
 
         For periodic systems the distance of an atom from itself is the
         smallest displacement of an atom from one of it's periodic copies, and
