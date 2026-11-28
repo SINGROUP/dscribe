@@ -91,6 +91,24 @@ branch = true
 show_missing = true
 skip_covered = true
 
+[tool.cibuildwheel]
+# Same set of wheels as previous releases (including win32 and free-threaded
+# 3.14), minus the end-of-life Python 3.9. Pre-release CPython versions are left
+# out until they are tested in CI.
+build = "cp310-* cp311-* cp312-* cp313-* cp314-* cp314t-*"
+skip = ["*-manylinux_i686", "*-musllinux_i686"]
+# Quick smoke test of each built wheel; the full suite runs in ci.yml.
+test-sources = ["tests", "pyproject.toml"]
+test-requires = ["pytest>=8"]
+test-command = "pytest tests/test_soap.py tests/test_coulombmatrix.py tests/test_kernels.py"
+# numba (required by sparse) has no musllinux or 32-bit Windows wheels, so the
+# test environment cannot be installed there.
+test-skip = "*-musllinux_* *-win32"
+
+[tool.cibuildwheel.macos]
+# C++17 aligned allocation (used by Eigen) requires macOS 10.13
+environment = { MACOSX_DEPLOYMENT_TARGET = "10.13" }
+
 [tool.ruff]
 extend-exclude = [
     "dependencies",
