@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog &mdash; DScribe 2.1.x documentation</title>
+  <title>Changelog &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=c41997dc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=179ab080"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="_static/js/versions.js?v=413e22da"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="about.html" />
@@ -85,6 +85,59 @@
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading"></a></h1>
 <blockquote>
 <div><ul class="simple">
+<li><dl class="simple">
+<dt>2.1.3:</dt><dd><ul>
+<li><dl class="simple">
+<dt>Added:</dt><dd><ul>
+<li><p>Wheels for Linux aarch64.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">dscribe.__version__</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Fixed:</dt><dd><ul>
+<li><p>Compatibility with ASE &gt;= 3.30, which removed the <code class="code docutils literal notranslate"><span class="pre">calculator</span></code> argument from <code class="code docutils literal notranslate"><span class="pre">ase.Atoms</span></code>. With these ASE versions MBTR, LMBTR and the matrix descriptors failed with <code class="code docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">Use</span> <span class="pre">only</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">&quot;momenta&quot;</span> <span class="pre">and</span> <span class="pre">&quot;velocities&quot;</span></code>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">SyntaxWarning</span></code> about invalid escape sequences when importing the package with Python &gt;= 3.12.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Changed:</dt><dd><ul>
+<li><p>Python 3.10 is now the minimum supported version (Python 3.9 has reached its end of life).</p></li>
+<li><p>Minimum versions are now declared for all dependencies: numpy &gt;= 1.23, scipy &gt;= 1.9, ase &gt;= 3.22, scikit-learn &gt;= 1.1, joblib &gt;= 1.1 and sparse &gt;= 0.15.</p></li>
+<li><p>The C++ extension is compiled with C++17, pybind11 &gt;= 3.0 and Eigen 3.4.1. The minimum macOS version of the Intel wheels for Python 3.10 and 3.11 is raised from 10.9 to 10.13.</p></li>
+<li><p>The <code class="code docutils literal notranslate"><span class="pre">dev</span></code> extra has been replaced by dependency groups (<code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--group</span> <span class="pre">dev</span></code>), see <a class="reference internal" href="contributing.html"><span class="doc">Contributing</span></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>2.1.2:</dt><dd><ul>
+<li><dl class="simple">
+<dt>Added:</dt><dd><ul>
+<li><p>Wheels for Python 3.13 and 3.14.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Fixed:</dt><dd><ul>
+<li><p>Compatibility with ASE &gt;= 3.26, which replaced <code class="code docutils literal notranslate"><span class="pre">Atoms._get_constraints</span></code> with <code class="code docutils literal notranslate"><span class="pre">Atoms.constraints</span></code>. See issue <a class="reference external" href="https://github.com/SINGROUP/dscribe/issues/160">#160</a>.</p></li>
+<li><p>Compilation error with compilers that do not define the non-standard <code class="code docutils literal notranslate"><span class="pre">uint</span></code> type.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</li>
 <li><dl class="simple">
 <dt>2.1.1:</dt><dd><ul>
 <li><dl class="simple">
@@ -414,8 +467,7 @@ size was incorrectly missing elements. See issue <a class="reference external" h
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

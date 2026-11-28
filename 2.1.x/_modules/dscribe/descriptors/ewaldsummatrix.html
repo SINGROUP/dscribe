@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dscribe.descriptors.ewaldsummatrix &mdash; DScribe 2.1.x documentation</title>
+  <title>dscribe.descriptors.ewaldsummatrix &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../../_static/js/versions.js?v=413e22da"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../../about.html" />
@@ -79,38 +79,35 @@
            <div itemprop="articleBody">
              
   <h1>Source code for dscribe.descriptors.ewaldsummatrix</h1><div class="highlight"><pre>
-<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;Copyright 2019 DScribe developers</span>
+<span></span><span class="sd">"""Copyright 2019 DScribe developers</span>
 
-<span class="sd">Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="sd">Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="sd">you may not use this file except in compliance with the License.</span>
 <span class="sd">You may obtain a copy of the License at</span>
 
 <span class="sd">    http://www.apache.org/licenses/LICENSE-2.0</span>
 
 <span class="sd">Unless required by applicable law or agreed to in writing, software</span>
-<span class="sd">distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="sd">distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="sd">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="sd">See the License for the specific language governing permissions and</span>
 <span class="sd">limitations under the License.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">ase</span><span class="w"> </span><span class="kn">import</span> <span class="n">Atoms</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">erfc</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.descriptors.descriptormatrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">DescriptorMatrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.core.lattice</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lattice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.descriptors.descriptormatrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">DescriptorMatrix</span>
 
 
 <div class="viewcode-block" id="EwaldSumMatrix">
 <a class="viewcode-back" href="../../../doc/dscribe.descriptors.html#dscribe.descriptors.ewaldsummatrix.EwaldSumMatrix">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EwaldSumMatrix</span><span class="p">(</span><span class="n">DescriptorMatrix</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculates an Ewald sum matrix for the a given system.</span>
 
 <span class="sd">    Each entry M_ij of the Ewald sum matrix will contain the Coulomb energy</span>
@@ -128,21 +125,21 @@
 <span class="sd">    as sufficient cutoff values are used.</span>
 
 <span class="sd">    For reference, see:</span>
-<span class="sd">        &quot;Crystal Structure Representations for Machine Learning Models of</span>
-<span class="sd">        Formation Energies&quot;, Felix Faber, Alexander Lindmaa, Anatole von</span>
+<span class="sd">        "Crystal Structure Representations for Machine Learning Models of</span>
+<span class="sd">        Formation Energies", Felix Faber, Alexander Lindmaa, Anatole von</span>
 <span class="sd">        Lilienfeld, and Rickard Armiento, International Journal of Quantum</span>
 <span class="sd">        Chemistry, (2015),</span>
 <span class="sd">        https://doi.org/10.1002/qua.24917</span>
 <span class="sd">    and</span>
-<span class="sd">        &quot;Ewald summation techniques in perspective: a survey&quot;, Abdulnour Y.</span>
+<span class="sd">        "Ewald summation techniques in perspective: a survey", Abdulnour Y.</span>
 <span class="sd">        Toukmaji, John A. Board Jr., Computer Physics Communications, (1996)</span>
 <span class="sd">        https://doi.org/10.1016/0010-4655(96)00016-1</span>
 <span class="sd">    and</span>
-<span class="sd">        &quot;R.A. Jackson and C.R.A. Catlow. Computer simulation studies of zeolite</span>
+<span class="sd">        "R.A. Jackson and C.R.A. Catlow. Computer simulation studies of zeolite</span>
 <span class="sd">        structure. Mol. Simul., 1:207-224, 1988,</span>
 <span class="sd">        https://doi.org/10.1080/08927022.2013.840898</span>
-<span class="sd">        &quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        "</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="EwaldSumMatrix.create">
 <a class="viewcode-back" href="../../../tutorials/descriptors/ewald_sum_matrix.html#dscribe.descriptors.ewaldsummatrix.EwaldSumMatrix.create">[docs]</a>
@@ -158,7 +155,7 @@
         <span class="n">only_physical_cores</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the Ewald sum matrix for the given systems.</span>
+<span class="w">        </span><span class="sd">"""Return the Ewald sum matrix for the given systems.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            system (:class:`ase.Atoms` or list of :class:`ase.Atoms`): One or</span>
@@ -200,31 +197,31 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray | sparse.COO: Ewald sum matrix for the given systems.</span>
-<span class="sd">            The return type depends on the &#39;sparse&#39;-attribute. The first</span>
+<span class="sd">            The return type depends on the 'sparse'-attribute. The first</span>
 <span class="sd">            dimension is determined by the amount of systems.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">var_dict</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">var_new</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;r_cut&quot;</span><span class="p">,</span> <span class="s2">&quot;g_cut&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">var_new</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"r_cut"</span><span class="p">,</span> <span class="s2">"g_cut"</span><span class="p">]:</span>
             <span class="n">loc</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
-            <span class="n">var_old</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">var_new</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">))</span>
+            <span class="n">var_old</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">var_new</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">))</span>
             <span class="k">if</span> <span class="n">loc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_old</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">var_dict</span><span class="p">[</span><span class="n">var_new</span><span class="p">]</span> <span class="o">=</span> <span class="n">loc</span><span class="p">[</span><span class="n">var_old</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">loc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_new</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="s2">&quot;Please provide only either </span><span class="si">{}</span><span class="s2"> or </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">var_new</span><span class="p">,</span> <span class="n">var_old</span><span class="p">)</span>
+                        <span class="sa">f</span><span class="s2">"Please provide only either </span><span class="si">{</span><span class="n">var_new</span><span class="si">}</span><span class="s2"> or </span><span class="si">{</span><span class="n">var_old</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">var_dict</span><span class="p">[</span><span class="n">var_new</span><span class="p">]</span> <span class="o">=</span> <span class="n">loc</span><span class="p">[</span><span class="n">var_new</span><span class="p">]</span>
-        <span class="n">r_cut</span> <span class="o">=</span> <span class="n">var_dict</span><span class="p">[</span><span class="s2">&quot;r_cut&quot;</span><span class="p">]</span>
-        <span class="n">g_cut</span> <span class="o">=</span> <span class="n">var_dict</span><span class="p">[</span><span class="s2">&quot;g_cut&quot;</span><span class="p">]</span>
+        <span class="n">r_cut</span> <span class="o">=</span> <span class="n">var_dict</span><span class="p">[</span><span class="s2">"r_cut"</span><span class="p">]</span>
+        <span class="n">g_cut</span> <span class="o">=</span> <span class="n">var_dict</span><span class="p">[</span><span class="s2">"g_cut"</span><span class="p">]</span>
 
         <span class="c1"># Combine input arguments / check input validity</span>
         <span class="n">system</span> <span class="o">=</span> <span class="p">[</span><span class="n">system</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">Atoms</span><span class="p">)</span> <span class="k">else</span> <span class="n">system</span>
         <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">system</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_atoms_max</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;One of the given systems has more atoms (</span><span class="si">{}</span><span class="s2">) than allowed &quot;</span>
-                    <span class="s2">&quot;by n_atoms_max (</span><span class="si">{}</span><span class="s2">).&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_atoms_max</span><span class="p">)</span>
+                    <span class="sa">f</span><span class="s2">"One of the given systems has more atoms (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">}</span><span class="s2">) than allowed "</span>
+                    <span class="sa">f</span><span class="s2">"by n_atoms_max (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_atoms_max</span><span class="si">}</span><span class="s2">)."</span>
                 <span class="p">)</span>
 
         <span class="c1"># Combine input arguments</span>
@@ -276,7 +273,7 @@
         <span class="n">return_descriptor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">return_derivatives</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            system (:class:`ase.Atoms` | :class:`.System`): Input system.</span>
 <span class="sd">            accuracy (float): The accuracy to which the sum is converged to.</span>
@@ -298,7 +295,7 @@
 <span class="sd">                Corresponds to the standard deviation of the Gaussians.</span>
 <span class="sd">            return_descriptor: Whether to return the descriptor</span>
 <span class="sd">            return_derivatives: Whether to return the derivatives</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">q</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">get_atomic_numbers</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">q_squared</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">**</span><span class="mi">2</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_atoms</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
@@ -318,8 +315,8 @@
             <span class="n">g_cut</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">f</span>
         <span class="k">elif</span> <span class="n">r_cut</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">g_cut</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;If you do not want to use the default cutoffs, please provide &quot;</span>
-                <span class="s2">&quot;both cutoffs r_cut and g_cut.&quot;</span>
+                <span class="s2">"If you do not want to use the default cutoffs, please provide "</span>
+                <span class="s2">"both cutoffs r_cut and g_cut."</span>
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">=</span> <span class="n">a</span>
@@ -334,7 +331,7 @@
 <div class="viewcode-block" id="EwaldSumMatrix.get_matrix">
 <a class="viewcode-back" href="../../../doc/dscribe.descriptors.html#dscribe.descriptors.ewaldsummatrix.EwaldSumMatrix.get_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">system</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The total energy matrix. Each matrix element (i, j) corresponds to the</span>
 <span class="sd">        total interaction energy in a system with atoms i and j.</span>
 
@@ -343,7 +340,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray: Ewald matrix.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Calculate the regular real and reciprocal space sums of the Ewald sum.</span>
         <span class="n">ereal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_real</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
         <span class="n">erecip</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_recip</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
@@ -354,7 +351,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_calc_zero</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculates the constant part of the Ewald sum matrix.</span>
+<span class="w">        </span><span class="sd">"""Calculates the constant part of the Ewald sum matrix.</span>
 
 <span class="sd">        The constant part contains the correction for the self-interaction</span>
 <span class="sd">        between the point charges and the Gaussian charge distribution added on</span>
@@ -364,7 +361,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray(): A 2D matrix containing the constant terms for each</span>
 <span class="sd">            i,j pair.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Calculate the self-interaction correction. The self term corresponds</span>
         <span class="c1"># to the interaction of the point charge with cocentric Gaussian cloud</span>
         <span class="c1"># introduced in the Ewald method. The correction is only applied to the</span>
@@ -391,7 +388,7 @@
         <span class="k">return</span> <span class="n">correction_matrix</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_calc_real</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">system</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Used to calculate the Ewald real-space sum.</span>
+<span class="w">        </span><span class="sd">"""Used to calculate the Ewald real-space sum.</span>
 
 <span class="sd">        Corresponds to equation (5) in</span>
 <span class="sd">        https://doi.org/10.1016/0010-4655(96)00016-1</span>
@@ -402,7 +399,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray(): A 2D matrix containing the real space terms for each</span>
 <span class="sd">            i,j pair.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">fcoords</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">get_scaled_positions</span><span class="p">()</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">get_positions</span><span class="p">()</span>
         <span class="n">n_atoms</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
@@ -441,7 +438,7 @@
         <span class="k">return</span> <span class="n">ereal</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_calc_recip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">system</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Perform the reciprocal space summation. Uses the fastest non mesh-based</span>
 <span class="sd">        method described as given by equation (16) in</span>
 <span class="sd">        https://doi.org/10.1016/0010-4655(96)00016-1</span>
@@ -456,7 +453,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray(): A 2D matrix containing the real space terms for each</span>
 <span class="sd">            i,j pair.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">n_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_atoms</span>
         <span class="n">erecip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">n_atoms</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">get_positions</span><span class="p">()</span>
@@ -528,8 +525,7 @@
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

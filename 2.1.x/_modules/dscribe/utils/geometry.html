@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dscribe.utils.geometry &mdash; DScribe 2.1.x documentation</title>
+  <title>dscribe.utils.geometry &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../../_static/js/versions.js?v=413e22da"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../../about.html" />
@@ -79,34 +79,31 @@
            <div itemprop="articleBody">
              
   <h1>Source code for dscribe.utils.geometry</h1><div class="highlight"><pre>
-<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;Copyright 2019 DScribe developers</span>
+<span></span><span class="sd">"""Copyright 2019 DScribe developers</span>
 
-<span class="sd">Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="sd">Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="sd">you may not use this file except in compliance with the License.</span>
 <span class="sd">You may obtain a copy of the License at</span>
 
 <span class="sd">    http://www.apache.org/licenses/LICENSE-2.0</span>
 
 <span class="sd">Unless required by applicable law or agreed to in writing, software</span>
-<span class="sd">distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="sd">distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="sd">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="sd">See the License for the specific language governing permissions and</span>
 <span class="sd">limitations under the License.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">ase</span><span class="w"> </span><span class="kn">import</span> <span class="n">Atoms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span>
 
 
 <div class="viewcode-block" id="get_adjacency_matrix">
 <a class="viewcode-back" href="../../../doc/dscribe.utils.html#dscribe.utils.geometry.get_adjacency_matrix">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_adjacency_matrix</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">pos1</span><span class="p">,</span> <span class="n">pos2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_type</span><span class="o">=</span><span class="s2">&quot;coo_matrix&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates a sparse adjacency matrix by only considering distances</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_adjacency_matrix</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">pos1</span><span class="p">,</span> <span class="n">pos2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_type</span><span class="o">=</span><span class="s2">"coo_matrix"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Calculates a sparse adjacency matrix by only considering distances</span>
 <span class="sd">    within a certain cutoff. Uses a k-d tree to reach O(n log(N)) time</span>
 <span class="sd">    complexity.</span>
 
@@ -117,13 +114,13 @@
 <span class="sd">        pos2(np.ndarray): A list of N-dimensional positions. If not provided,</span>
 <span class="sd">            is assumed to be the same as pos1.</span>
 <span class="sd">        output_type(str): Which container to use for output data. Options:</span>
-<span class="sd">            &quot;dok_matrix&quot;, &quot;coo_matrix&quot;, &quot;dict&quot;, or &quot;ndarray&quot;. Default:</span>
-<span class="sd">            &quot;dok_matrix&quot;.</span>
+<span class="sd">            "dok_matrix", "coo_matrix", "dict", or "ndarray". Default:</span>
+<span class="sd">            "dok_matrix".</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        dok_matrix | np.array | coo_matrix | dict: Symmetric sparse 2D</span>
 <span class="sd">        matrix containing the pairwise distances.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">tree1</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">spatial</span><span class="o">.</span><span class="n">cKDTree</span><span class="p">(</span>
         <span class="n">pos1</span><span class="p">,</span>
         <span class="n">leafsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
@@ -151,7 +148,7 @@
 <div class="viewcode-block" id="get_adjacency_list">
 <a class="viewcode-back" href="../../../doc/dscribe.utils.html#dscribe.utils.geometry.get_adjacency_list">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_adjacency_list</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Used to transform an adjacency matrix into an adjacency list. The</span>
+<span class="w">    </span><span class="sd">"""Used to transform an adjacency matrix into an adjacency list. The</span>
 <span class="sd">    adjacency list provides much faster access to the neighbours of a node.</span>
 
 <span class="sd">    Args:</span>
@@ -162,7 +159,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        list: A list of neighbouring indices. The list of neighbouring indices</span>
 <span class="sd">        for atom at index i is given by accessing the ith element of this list.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Ensure that we have a coo-matrix</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">:</span>
         <span class="n">adjacency_matrix</span> <span class="o">=</span> <span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
@@ -179,7 +176,7 @@
 <div class="viewcode-block" id="get_extended_system">
 <a class="viewcode-back" href="../../../doc/dscribe.utils.html#dscribe.utils.geometry.get_extended_system">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_extended_system</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">radial_cutoff</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">return_cell_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Used to create a periodically extended system. If centers are not</span>
+<span class="w">    </span><span class="sd">"""Used to create a periodically extended system. If centers are not</span>
 <span class="sd">    specified, simply takes returns the original system multiplied by an</span>
 <span class="sd">    integer amount of times in each direction to cover the radial cutoff. If</span>
 <span class="sd">    centers are provided, returns the exact atoms that are within the given</span>
@@ -201,7 +198,7 @@
 <span class="sd">        extended system. Else returns a tuple containing the new extended</span>
 <span class="sd">        system as the first entry and the index of the periodically repeated</span>
 <span class="sd">        cell for each atom as the second entry.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Determine the upper limit of how many copies we need in each cell vector</span>
     <span class="c1"># direction. We take as many copies as needed to reach the radial cutoff.</span>
     <span class="c1"># Notice that we need to use vectors that are perpendicular to the cell</span>
@@ -347,8 +344,7 @@
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

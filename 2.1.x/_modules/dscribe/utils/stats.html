@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dscribe.utils.stats &mdash; DScribe 2.1.x documentation</title>
+  <title>dscribe.utils.stats &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../../_static/js/versions.js?v=413e22da"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../../about.html" />
@@ -79,31 +79,31 @@
            <div itemprop="articleBody">
              
   <h1>Source code for dscribe.utils.stats</h1><div class="highlight"><pre>
-<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;Copyright 2019 DScribe developers</span>
+<span></span><span class="sd">"""Copyright 2019 DScribe developers</span>
 
-<span class="sd">Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="sd">Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="sd">you may not use this file except in compliance with the License.</span>
 <span class="sd">You may obtain a copy of the License at</span>
 
 <span class="sd">    http://www.apache.org/licenses/LICENSE-2.0</span>
 
 <span class="sd">Unless required by applicable law or agreed to in writing, software</span>
-<span class="sd">distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="sd">distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="sd">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="sd">See the License for the specific language governing permissions and</span>
 <span class="sd">limitations under the License.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">ase</span><span class="w"> </span><span class="kn">import</span> <span class="n">Atoms</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.core.system</span><span class="w"> </span><span class="kn">import</span> <span class="n">System</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ase</span><span class="w"> </span><span class="kn">import</span> <span class="n">Atoms</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.core.system</span><span class="w"> </span><span class="kn">import</span> <span class="n">System</span>
 
 
 <div class="viewcode-block" id="system_stats">
 <a class="viewcode-back" href="../../../doc/dscribe.utils.html#dscribe.utils.stats.system_stats">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">system_stats</span><span class="p">(</span><span class="n">system_iterator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Args:</span>
 <span class="sd">        system_stats(iterable containing ASE.Atoms or System): The atomic</span>
 <span class="sd">            systems for which to gather statistics.</span>
@@ -118,7 +118,7 @@
 <span class="sd">            atomic_numbers: List of present atomic numbers</span>
 <span class="sd">            element_symbols: List of present atomic symbols</span>
 <span class="sd">            min_distance: Minimum distance in the system</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">n_atoms_max</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">atomic_numbers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="n">symbols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -143,7 +143,7 @@
         <span class="n">n_atoms_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">n_atoms_max</span><span class="p">)</span>
 
         <span class="c1"># Gather min distance. For periodic systems we must also consider</span>
-        <span class="c1"># distances from an atom to it&#39;s periodic copy, as given by</span>
+        <span class="c1"># distances from an atom to it's periodic copy, as given by</span>
         <span class="c1"># get_distance_matrix() on the diagonal.</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">system</span><span class="o">.</span><span class="n">get_pbc</span><span class="p">()):</span>
             <span class="n">triu_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu_indices</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">distance_matrix</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -156,12 +156,12 @@
             <span class="n">min_distance</span> <span class="o">=</span> <span class="n">i_min_dist</span>
 
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;n_atoms_max&quot;</span><span class="p">:</span> <span class="n">n_atoms_max</span><span class="p">,</span>
-        <span class="s2">&quot;max_atomic_number&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">)),</span>
-        <span class="s2">&quot;min_atomic_number&quot;</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">)),</span>
-        <span class="s2">&quot;atomic_numbers&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">),</span>
-        <span class="s2">&quot;element_symbols&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">),</span>
-        <span class="s2">&quot;min_distance&quot;</span><span class="p">:</span> <span class="n">min_distance</span><span class="p">,</span>
+        <span class="s2">"n_atoms_max"</span><span class="p">:</span> <span class="n">n_atoms_max</span><span class="p">,</span>
+        <span class="s2">"max_atomic_number"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">)),</span>
+        <span class="s2">"min_atomic_number"</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">)),</span>
+        <span class="s2">"atomic_numbers"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">atomic_numbers</span><span class="p">),</span>
+        <span class="s2">"element_symbols"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">),</span>
+        <span class="s2">"min_distance"</span><span class="p">:</span> <span class="n">min_distance</span><span class="p">,</span>
     <span class="p">}</span></div>
 
 </pre></div>
@@ -198,8 +198,7 @@
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

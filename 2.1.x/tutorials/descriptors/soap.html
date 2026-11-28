@@ -6,19 +6,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smooth Overlap of Atomic Positions &mdash; DScribe 2.1.x documentation</title>
+  <title>Smooth Overlap of Atomic Positions &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../_static/js/versions.js?v=413e22da"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -112,7 +112,7 @@ of atomic geometries by using a local expansion of a gaussian smeared atomic
 density with orthonormal functions based on spherical harmonics and radial
 basis functions.</p>
 <p>The SOAP output from DScribe is the partial power spectrum vector
-<span class="math notranslate nohighlight">\(\mathbf{p}\)</span>, where the elements are defined as <span id="id1">[<a class="reference internal" href="#id8" title="Sandip De, Albert P. Bartók, Gábor Csányi, and Michele Ceriotti. Comparing molecules and solids across structural and alchemical space. Physical Chemistry Chemical Physics, 18(20):13754–13769, 2016. doi:10.1039/c6cp00415f.">1</a>]</span></p>
+<span class="math notranslate nohighlight">\(\mathbf{p}\)</span>, where the elements are defined as <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id8" title="Sandip De, Albert P. Bartók, Gábor Csányi, and Michele Ceriotti. Comparing molecules and solids across structural and alchemical space. Physical Chemistry Chemical Physics, 18(20):13754–13769, 2016. doi:10.1039/c6cp00415f.">1</a>]</span></p>
 <div class="math notranslate nohighlight">
 \[p^{Z_1 Z_2}_{n n' l} = \pi \sqrt{\frac{8}{2l+1}}\sum_m {c^{Z_1}_{n l m}}^*c^{Z_2}_{n' l m}\]</div>
 <p>where <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n'\)</span> are indices for the different radial basis
@@ -132,16 +132,16 @@ atoms with atomic number <span class="math notranslate nohighlight">\(Z\)</span>
 <p>For the radial degree of freedom the selection of the basis function
 <span class="math notranslate nohighlight">\(g_{n}(r)\)</span> is not as trivial and multiple approaches may be used. By
 default the DScribe implementation uses spherical gaussian type orbitals as
-radial basis functions <span id="id2">[<a class="reference internal" href="#id9" title="Marc O J Jäger, Eiaki V Morooka, Filippo Federici Canova, Lauri Himanen, and Adam S Foster. Machine learning hydrogen adsorption on nanoclusters through structural descriptors. npj Computational Materials, 2018. doi:10.1038/s41524-018-0096-5.">2</a>]</span>, as they allow much faster analytic
+radial basis functions <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id9" title="Marc O J Jäger, Eiaki V Morooka, Filippo Federici Canova, Lauri Himanen, and Adam S Foster. Machine learning hydrogen adsorption on nanoclusters through structural descriptors. npj Computational Materials, 2018. doi:10.1038/s41524-018-0096-5.">2</a>]</span>, as they allow much faster analytic
 computation. We however also include the possibility of using the original
-polynomial radial basis set <span id="id3">[<a class="reference internal" href="#id7" title="Albert P. Bartók, Risi Kondor, and Gábor Csányi. On representing chemical environments. Physical Review B - Condensed Matter and Materials Physics, 87(18):1–16, 2013. doi:10.1103/PhysRevB.87.184115.">3</a>]</span>.</p>
+polynomial radial basis set <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id7" title="Albert P. Bartók, Risi Kondor, and Gábor Csányi. On representing chemical environments. Physical Review B - Condensed Matter and Materials Physics, 87(18):1–16, 2013. doi:10.1103/PhysRevB.87.184115.">3</a>]</span>.</p>
 <p>The spherical harmonics definition used by DScribe is based on <a class="reference external" href="https://en.wikipedia.org/wiki/Spherical_harmonics#Real_form">real (tesseral)
 spherical harmonics</a>. This real form
 spans the same space as the complex version, and is defined as a linear
 combination of the complex basis. As the atomic density is a real-valued
 quantity (no imaginary part) it is natural and computationally easier to use
 this form that does not require complex algebra.</p>
-<p>The SOAP kernel <span id="id4">[<a class="reference internal" href="#id7" title="Albert P. Bartók, Risi Kondor, and Gábor Csányi. On representing chemical environments. Physical Review B - Condensed Matter and Materials Physics, 87(18):1–16, 2013. doi:10.1103/PhysRevB.87.184115.">3</a>]</span> between two atomic environments can be retrieved
+<p>The SOAP kernel <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id7" title="Albert P. Bartók, Risi Kondor, and Gábor Csányi. On representing chemical environments. Physical Review B - Condensed Matter and Materials Physics, 87(18):1–16, 2013. doi:10.1103/PhysRevB.87.184115.">3</a>]</span> between two atomic environments can be retrieved
 as a normalized polynomial kernel of the partial powers spectrums:</p>
 <div class="math notranslate nohighlight">
 \[K^\mathrm{SOAP}(\mathbf{p}, \mathbf{p'}) = \left( \frac{\mathbf{p} \cdot \mathbf{p'}}{\sqrt{\mathbf{p} \cdot \mathbf{p}~\mathbf{p'} \cdot \mathbf{p'}}}\right)^{\xi}\]</div>
@@ -162,12 +162,12 @@ also provides information about cross-species interaction. See the
 output that correspond to a particular species combination. In pseudo-code the
 ordering of the output vector is as follows:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>for Z in atomic numbers in increasing order:
-   for Z&#39; in atomic numbers in increasing order:
+   for Z' in atomic numbers in increasing order:
       for l in range(l_max+1):
          for n in range(n_max):
-            for n&#39; in range(n_max):
-               if (n&#39;, Z&#39;) &gt;= (n, Z):
-                  append p(\chi)^{Z Z&#39;}_{n n&#39; l}` to output
+            for n' in range(n_max):
+               if (n', Z') &gt;= (n, Z):
+                  append p(\chi)^{Z Z'}_{n n' l}` to output
 </pre></div>
 </div>
 <section id="setup">
@@ -175,7 +175,7 @@ ordering of the output vector is as follows:</p>
 <p>Instantiating the object that is used to create SOAP can be done as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.descriptors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SOAP</span>
 
-<span class="n">species</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;N&quot;</span><span class="p">]</span>
+<span class="n">species</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">]</span>
 <span class="n">r_cut</span> <span class="o">=</span> <span class="mf">6.0</span>
 <span class="n">n_max</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="n">l_max</span> <span class="o">=</span> <span class="mi">6</span>
@@ -197,19 +197,19 @@ ordering of the output vector is as follows:</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>r_cut</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – A cutoff for local region in angstroms. Should be
+<li><p><strong>r_cut</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – A cutoff for local region in angstroms. Should be
 bigger than 1 angstrom for the gto-basis.</p></li>
-<li><p><strong>n_max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The number of radial basis functions.</p></li>
-<li><p><strong>l_max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The maximum degree of spherical harmonics.</p></li>
-<li><p><strong>sigma</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – The standard deviation of the gaussians used to expand the
+<li><p><strong>n_max</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of radial basis functions.</p></li>
+<li><p><strong>l_max</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The maximum degree of spherical harmonics.</p></li>
+<li><p><strong>sigma</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The standard deviation of the gaussians used to expand the
 atomic density.</p></li>
-<li><p><strong>rbf</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – <p>The radial basis functions to use. The available options are:</p>
+<li><p><strong>rbf</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <p>The radial basis functions to use. The available options are:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;gto&quot;</span></code>: Spherical gaussian type orbitals defined as <span class="math notranslate nohighlight">\(g_{nl}(r) = \sum_{n'=1}^{n_\mathrm{max}}\,\beta_{nn'l} r^l e^{-\alpha_{n'l}r^2}\)</span></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;polynomial&quot;</span></code>: Polynomial basis defined as <span class="math notranslate nohighlight">\(g_{n}(r) = \sum_{n'=1}^{n_\mathrm{max}}\,\beta_{nn'} (r-r_\mathrm{cut})^{n'+2}\)</span></p></li>
 </ul>
 </p></li>
-<li><p><strong>weighting</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a>) – <p>Contains the options which control the
+<li><p><strong>weighting</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – <p>Contains the options which control the
 weighting of the atomic density. Leave unspecified if
 you do not wish to apply any weighting. The dictionary may
 contain the following entries:</p>
@@ -268,7 +268,7 @@ function is also specified, this constant will override it
 for the central atoms.</p></li>
 </ul>
 </p></li>
-<li><p><strong>average</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – <p>The averaging mode over the centers of interest.
+<li><p><strong>average</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <p>The averaging mode over the centers of interest.
 Valid options are:</p>
 <blockquote>
 <div><ul>
@@ -278,7 +278,7 @@ Valid options are:</p>
 </ul>
 </div></blockquote>
 </p></li>
-<li><p><strong>compression</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a>) – <p>Contains the options which specify the feature compression to apply.
+<li><p><strong>compression</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – <p>Contains the options which specify the feature compression to apply.
 Applying compression can slightly reduce the accuracy of models trained on the feature
 representation but can also dramatically reduce the size of the feature vector
 and hence the computational cost. Options are:</p>
@@ -322,12 +322,12 @@ should contain all the elements that are ever going to be
 encountered when creating the descriptors for a set of systems.
 Keeping the number of chemical species as low as possible is
 preferable.</p></li>
-<li><p><strong>periodic</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – Set to True if you want the descriptor output to
+<li><p><strong>periodic</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Set to True if you want the descriptor output to
 respect the periodicity of the atomic systems (see the
 pbc-parameter in the constructor of ase.Atoms).</p></li>
-<li><p><strong>sparse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – Whether the output should be a sparse matrix or a
+<li><p><strong>sparse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Whether the output should be a sparse matrix or a
 dense numpy array.</p></li>
-<li><p><strong>dtype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – <p>The data type of the output. Valid options are:</p>
+<li><p><strong>dtype</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <p>The data type of the output. Valid options are:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;float32&quot;</span></code>: Single precision floating point numbers.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;float64&quot;</span></code>: Double precision floating point numbers.</p></li>
@@ -348,7 +348,7 @@ increases the number of features.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecule</span>
 
 <span class="c1"># Molecule created as an ASE.Atoms</span>
-<span class="n">water</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">)</span>
+<span class="n">water</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">)</span>
 
 <span class="c1"># Create SOAP output for the system</span>
 <span class="n">soap_water</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">water</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -357,7 +357,7 @@ increases the number of features.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">soap_water</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
 <span class="c1"># Create output for multiple system</span>
-<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;NO2&quot;</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;CO2&quot;</span><span class="p">)]</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"NO2"</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"CO2"</span><span class="p">)]</span>
 <span class="n">centers</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>
 <span class="n">coulomb_matrices</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">centers</span><span class="p">)</span>            <span class="c1"># Serial</span>
 <span class="n">coulomb_matrices</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">centers</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Parallel</span>
@@ -375,22 +375,22 @@ atom in the system. The call syntax for the create-method is as follows:</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>system</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ase.Atoms</span></code> or list of <code class="xref py py-class docutils literal notranslate"><span class="pre">ase.Atoms</span></code>) – One or
 many atomic structures.</p></li>
-<li><p><strong>centers</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a>) – Centers where to calculate SOAP. Can be
+<li><p><strong>centers</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – Centers where to calculate SOAP. Can be
 provided as cartesian positions or atomic indices. If no
 centers are defined, the SOAP output will be created for all
 atoms in the system. When calculating SOAP for multiple
 systems, provide the centers as a list for each system.</p></li>
-<li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Number of parallel jobs to instantiate. Parallellizes
+<li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of parallel jobs to instantiate. Parallellizes
 the calculation across samples. Defaults to serial calculation
 with n_jobs=1. If a negative number is given, the used cpus
 will be calculated with, n_cpus + n_jobs, where n_cpus is the
 amount of CPUs as reported by the OS. With only_physical_cores
 you can control which types of CPUs are counted in n_cpus.</p></li>
-<li><p><strong>only_physical_cores</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – If a negative n_jobs is given,
+<li><p><strong>only_physical_cores</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If a negative n_jobs is given,
 determines which types of CPUs are used in calculating the
 number of jobs. If set to False (default), also virtual CPUs
 are counted.  If set to True, only physical CPUs are counted.</p></li>
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – Controls whether to print the progress of each job
+<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Controls whether to print the progress of each job
 into to the console.</p></li>
 </ul>
 </dd>
@@ -422,7 +422,7 @@ examples are also available in dscribe/examples/soap.py.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecule</span>
 
 <span class="c1"># Molecule created as an ASE.Atoms</span>
-<span class="n">water</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">)</span>
+<span class="n">water</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">)</span>
 
 <span class="c1"># Create SOAP output for the system</span>
 <span class="n">soap_water</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">water</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -451,7 +451,7 @@ constructor and ensuring that the <code class="code docutils literal notranslate
 and their periodic boundary conditions are set with the <code class="code docutils literal notranslate"><span class="pre">pbc</span></code>-option.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">bulk</span>
 
-<span class="n">copper</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s1">&#39;Cu&#39;</span><span class="p">,</span> <span class="s1">&#39;fcc&#39;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">3.6</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">copper</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s1">'Cu'</span><span class="p">,</span> <span class="s1">'fcc'</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">3.6</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">copper</span><span class="o">.</span><span class="n">get_pbc</span><span class="p">())</span>
 <span class="n">periodic_soap</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span>
     <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="mi">29</span><span class="p">],</span>
@@ -476,7 +476,7 @@ unit cell match, they turn out to be equivalent.</p>
 <p>The default SOAP formalism weights the atomic density equally no matter how far
 it is from the the position of interest. Especially in systems with uniform
 atomic density this can lead to the atoms in farther away regions
-dominating the SOAP spectrum. It has been shown <span id="id5">[<a class="reference internal" href="#id16" title="Michael J. Willatt, Félix Musil, and Michele Ceriotti. Feature optimization for atomistic machine learning yields a data-driven construction of the periodic table of the elements. Phys. Chem. Chem. Phys., 20:29661-29668, 2018. doi:10.1039/C8CP05921G.">4</a>]</span> that radially
+dominating the SOAP spectrum. It has been shown <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id16" title="Michael J. Willatt, Félix Musil, and Michele Ceriotti. Feature optimization for atomistic machine learning yields a data-driven construction of the periodic table of the elements. Phys. Chem. Chem. Phys., 20:29661-29668, 2018. doi:10.1039/C8CP05921G.">4</a>]</span> that radially
 scaling the atomic density can help in creating a suitable balance that gives
 more importance to the closer-by atoms. This idea is very similar to the
 weighting done in the MBTR descriptor.</p>
@@ -522,8 +522,8 @@ functions in the constructor documentation.</p>
 be used to query for the slice that contains a specific element combination.
 The following example demonstrates its usage.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The locations of specific element combinations can be retrieved like this.</span>
-<span class="n">hh_loc</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">get_location</span><span class="p">((</span><span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">))</span>
-<span class="n">ho_loc</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">get_location</span><span class="p">((</span><span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">))</span>
+<span class="n">hh_loc</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">get_location</span><span class="p">((</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">))</span>
+<span class="n">ho_loc</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">get_location</span><span class="p">((</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">))</span>
 
 <span class="c1"># These locations can be directly used to slice the corresponding part from an</span>
 <span class="c1"># SOAP output for e.g. plotting.</span>
@@ -573,20 +573,20 @@ both versions.</p>
     <span class="n">r_cut</span><span class="o">=</span><span class="n">r_cut</span><span class="p">,</span>
     <span class="n">n_max</span><span class="o">=</span><span class="n">n_max</span><span class="p">,</span>
     <span class="n">l_max</span><span class="o">=</span><span class="n">l_max</span><span class="p">,</span>
-    <span class="n">average</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">,</span>
+    <span class="n">average</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span>
     <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 
 <span class="n">soap_water</span> <span class="o">=</span> <span class="n">average_soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">water</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average SOAP water: &quot;</span><span class="p">,</span> <span class="n">soap_water</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average SOAP water: "</span><span class="p">,</span> <span class="n">soap_water</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
-<span class="n">methanol</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s1">&#39;CH3OH&#39;</span><span class="p">)</span>
+<span class="n">methanol</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s1">'CH3OH'</span><span class="p">)</span>
 <span class="n">soap_methanol</span> <span class="o">=</span> <span class="n">average_soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">methanol</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average SOAP methanol: &quot;</span><span class="p">,</span> <span class="n">soap_methanol</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average SOAP methanol: "</span><span class="p">,</span> <span class="n">soap_methanol</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
-<span class="n">h2o2</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s1">&#39;H2O2&#39;</span><span class="p">)</span>
+<span class="n">h2o2</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s1">'H2O2'</span><span class="p">)</span>
 <span class="n">soap_peroxide</span> <span class="o">=</span> <span class="n">average_soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">h2o2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average SOAP peroxide: &quot;</span><span class="p">,</span> <span class="n">soap_peroxide</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average SOAP peroxide: "</span><span class="p">,</span> <span class="n">soap_peroxide</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The result will be a feature vector and not a matrix, so it no longer depends
@@ -598,7 +598,7 @@ of our choice.</p>
 
 <span class="n">molecules</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">soap_water</span><span class="p">,</span> <span class="n">soap_methanol</span><span class="p">,</span> <span class="n">soap_peroxide</span><span class="p">])</span>
 <span class="n">distance</span> <span class="o">=</span> <span class="n">squareform</span><span class="p">(</span><span class="n">pdist</span><span class="p">(</span><span class="n">molecules</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Distance matrix: water - methanol - peroxide: &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Distance matrix: water - methanol - peroxide: "</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -669,8 +669,7 @@ kernels the order of kernel calculation and averaging matters.</p>
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

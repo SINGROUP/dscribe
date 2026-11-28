@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contributing &mdash; DScribe 2.1.x documentation</title>
+  <title>Contributing &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=c41997dc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=179ab080"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="_static/js/versions.js?v=413e22da"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="about.html" />
@@ -51,7 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorials/tutorials.html">Tutorials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#development-setup">Development setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#code-style-guideline">Code style guideline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#releases">Releases</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="publications.html">Publications</a></li>
@@ -92,38 +94,60 @@ implementation to DScribe:</p>
 <div><ol class="arabic simple">
 <li><p>Contact the authors to discuss your idea for a new descriptor
 implementation.</p></li>
-<li><p>Read the code style guideline (below).</p></li>
+<li><p>Read the code style guideline and the development setup (below).</p></li>
 <li><p>Fork the repository and do all modifications within it.</p></li>
 <li><p>Implement the descriptor as a class within a new module in
-<em>dsribe/descriptors/</em>. The descriptor class should inherit from the
+<em>dscribe/descriptors/</em>. The descriptor class should inherit from the
 <a class="reference internal" href="doc/dscribe.descriptors.html#dscribe.descriptors.descriptorglobal.DescriptorGlobal" title="dscribe.descriptors.descriptorglobal.DescriptorGlobal"><code class="xref py py-class docutils literal notranslate"><span class="pre">DescriptorGlobal</span></code></a> or <a class="reference internal" href="doc/dscribe.descriptors.html#dscribe.descriptors.descriptorlocal.DescriptorLocal" title="dscribe.descriptors.descriptorlocal.DescriptorLocal"><code class="xref py py-class docutils literal notranslate"><span class="pre">DescriptorLocal</span></code></a> class.</p></li>
-<li><p>Create new test module for the descriptor in <em>dscribe/tests/</em>.
-<a class="reference external" href="https://docs.pytest.org/">pytest</a> is used as the testing framework and
-several test utilities can be found in
-<em>dscribe/tests/conftest.py</em>. Ensure that your new tests and the existing
-tests run succesfully. You can run the tests by first installing the
-developer dependencies by running <code class="code docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span>
-<span class="pre">dscribe/devrequirements.txt</span></code>, and then running <code class="code docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests</span></code> from the
-repository root folder.</p></li>
-<li><p>Create tutorial for the descriptor in <em>dscribe/docs/src/tutorials</em>.
+<li><p>Create new test module for the descriptor in <em>tests/</em>. <a class="reference external" href="https://docs.pytest.org/">pytest</a> is used as the testing framework and
+several test utilities can be found in <em>tests/conftest.py</em>. Ensure that
+your new tests and the existing tests run successfully (see below).</p></li>
+<li><p>Create tutorial for the descriptor in <em>docs/src/tutorials</em>.
 Follow the structure of the existing tutorials.</p></li>
 <li><p>Create a pull request in GitHub.</p></li>
 </ol>
 </div></blockquote>
+<section id="development-setup">
+<h2>Development setup<a class="headerlink" href="#development-setup" title="Link to this heading"></a></h2>
+<p>The development environment is managed with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>. After cloning the repository, fetch the Eigen
+submodule and create an environment with all the development dependencies:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init
+uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>dev
+</pre></div>
+</div>
+<p>This compiles the C++ extension and installs the package in editable mode.
+Changes to the Python code are picked up automatically, but after modifying the
+C++ code in <em>dscribe/ext</em> you need to rebuild it with <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--reinstall-package</span> <span class="pre">dscribe</span></code>.</p>
+<p>Common tasks:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w">       </span><span class="c1"># Run the tests</span>
+uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w">   </span><span class="c1"># Lint</span>
+uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w">  </span><span class="c1"># Format</span>
+uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs/src<span class="w"> </span>docs/_build/html<span class="w">  </span><span class="c1"># Build the docs</span>
+</pre></div>
+</div>
+<p>Note that the tests should be started with <code class="code docutils literal notranslate"><span class="pre">pytest</span></code>, not
+<code class="code docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span></code>, so that the installed package (with its compiled
+extension) is imported instead of the source folder.</p>
+</section>
 <section id="code-style-guideline">
 <h2>Code style guideline<a class="headerlink" href="#code-style-guideline" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p>We follow the <a class="reference external" href="https://black.readthedocs.io/en/stable/?badge=stable">Black code style</a>,
-which is PEP 8 compliant. The good thing about Black is that you can
-simply run the autoformatter to ensure that you fullfill the code style.
-Before committing (or using pre-commit hooks), you should simply run the
-automatic formatting. Any unformatted code will be caught by the style
-checks in CI.</p></li>
+<li><p>Code is formatted and linted with <a class="reference external" href="https://docs.astral.sh/ruff/">ruff</a>
+(formatting is compatible with the Black code style). Run
+<code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">ruff</span> <span class="pre">format</span></code> and <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">ruff</span> <span class="pre">check</span></code> before
+committing; the same checks run in CI on every pull request.</p></li>
 <li><p>Classes and functions should be documented by following the <a class="reference external" href="http://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings">Google style guide</a>
 that can be interpreted by the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html">sphinx Napoleon-extension</a></p></li>
 </ul>
 </div></blockquote>
+</section>
+<section id="releases">
+<h2>Releases<a class="headerlink" href="#releases" title="Link to this heading"></a></h2>
+<p>Releases are made by bumping the version in <em>pyproject.toml</em>, adding an entry
+to <em>docs/src/changelog.rst</em>, and pushing a tag of the form <code class="code docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>. The
+tag triggers GitHub Actions that build the source distribution and wheels,
+publish them to PyPI and update the documentation.</p>
 </section>
 </section>
 
@@ -163,8 +187,7 @@ that can be interpreted by the <a class="reference external" href="https://www.s
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

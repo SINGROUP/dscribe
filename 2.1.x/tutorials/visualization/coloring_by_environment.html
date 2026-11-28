@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chemical Environment Visualization with Local Descriptors &mdash; DScribe 2.1.x documentation</title>
+  <title>Chemical Environment Visualization with Local Descriptors &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../_static/js/versions.js?v=413e22da"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
@@ -120,12 +120,12 @@ BCC and another for FCC:</p>
 <span class="n">n_z</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="n">n_xy_bcc</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="n">a_bcc</span> <span class="o">=</span> <span class="mf">2.866</span>
-<span class="n">bcc</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s2">&quot;Fe&quot;</span><span class="p">,</span> <span class="s2">&quot;bcc&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_bcc</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="n">n_xy_bcc</span><span class="p">,</span> <span class="n">n_xy_bcc</span><span class="p">,</span> <span class="n">n_z</span><span class="p">]</span>
+<span class="n">bcc</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"bcc"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_bcc</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="n">n_xy_bcc</span><span class="p">,</span> <span class="n">n_xy_bcc</span><span class="p">,</span> <span class="n">n_z</span><span class="p">]</span>
 
 <span class="c1"># Lets create iron in FCC phase</span>
 <span class="n">a_fcc</span> <span class="o">=</span> <span class="mf">3.5825</span>
 <span class="n">n_xy_fcc</span> <span class="o">=</span> <span class="mi">8</span>
-<span class="n">fcc</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s2">&quot;Fe&quot;</span><span class="p">,</span> <span class="s2">&quot;fcc&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_fcc</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="n">n_xy_fcc</span><span class="p">,</span> <span class="n">n_xy_fcc</span><span class="p">,</span> <span class="n">n_z</span><span class="p">]</span>
+<span class="n">fcc</span> <span class="o">=</span> <span class="n">bulk</span><span class="p">(</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"fcc"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a_fcc</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="p">[</span><span class="n">n_xy_fcc</span><span class="p">,</span> <span class="n">n_xy_fcc</span><span class="p">,</span> <span class="n">n_z</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Since we know the phases we are looking for a priori, we can simply calculate
@@ -133,10 +133,10 @@ the reference descriptors for these two environments directly. Here we are using
 the LMBTR descriptor, but any local descriptor would do:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting up the descriptor</span>
 <span class="n">descriptor</span> <span class="o">=</span> <span class="n">LMBTR</span><span class="p">(</span>
-    <span class="n">grid</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;sigma&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">},</span>
-    <span class="n">geometry</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="s2">&quot;distance&quot;</span><span class="p">},</span>
-    <span class="n">weighting</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="s2">&quot;exp&quot;</span><span class="p">,</span> <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">&quot;threshold&quot;</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">},</span>
-    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Fe&quot;</span><span class="p">],</span>
+    <span class="n">grid</span><span class="o">=</span><span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">:</span> <span class="mi">200</span><span class="p">},</span>
+    <span class="n">geometry</span><span class="o">=</span><span class="p">{</span><span class="s2">"function"</span><span class="p">:</span> <span class="s2">"distance"</span><span class="p">},</span>
+    <span class="n">weighting</span><span class="o">=</span><span class="p">{</span><span class="s2">"function"</span><span class="p">:</span> <span class="s2">"exp"</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">},</span>
+    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"Fe"</span><span class="p">],</span>
     <span class="n">periodic</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -199,9 +199,9 @@ and FCC is tied to red:</p>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_atoms</span><span class="p">):</span>
     <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">fcc_metric</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="n">bcc_metric</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
 <span class="n">ase</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s1">&#39;coloured.png&#39;</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s1">'coloured.png'</span><span class="p">,</span>
     <span class="n">combined</span><span class="p">,</span>
-    <span class="n">rotation</span><span class="o">=</span><span class="s1">&#39;90x,20y,20x&#39;</span><span class="p">,</span>
+    <span class="n">rotation</span><span class="o">=</span><span class="s1">'90x,20y,20x'</span><span class="p">,</span>
     <span class="n">colors</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span>
     <span class="n">show_unit_cell</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">maxwidth</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
@@ -255,8 +255,7 @@ metric both at the FCC/BCC interface and at the vacuum interface.</p>
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

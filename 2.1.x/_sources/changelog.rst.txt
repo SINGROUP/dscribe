@@ -1,5 +1,25 @@
 Changelog
 =========
+ - 2.1.3:
+    - Added:
+        - Wheels for Linux aarch64.
+        - :code:`dscribe.__version__`.
+    - Fixed:
+        - Compatibility with ASE >= 3.30, which removed the :code:`calculator` argument from :code:`ase.Atoms`. With these ASE versions MBTR, LMBTR and the matrix descriptors failed with :code:`TypeError: Use only one of "momenta" and "velocities"`.
+        - :code:`SyntaxWarning` about invalid escape sequences when importing the package with Python >= 3.12.
+    - Changed:
+        - Python 3.10 is now the minimum supported version (Python 3.9 has reached its end of life).
+        - Minimum versions are now declared for all dependencies: numpy >= 1.23, scipy >= 1.9, ase >= 3.22, scikit-learn >= 1.1, joblib >= 1.1 and sparse >= 0.15.
+        - The C++ extension is compiled with C++17, pybind11 >= 3.0 and Eigen 3.4.1. The minimum macOS version of the Intel wheels for Python 3.10 and 3.11 is raised from 10.9 to 10.13.
+        - The :code:`dev` extra has been replaced by dependency groups (:code:`uv sync --group dev`), see :doc:`contributing`.
+
+ - 2.1.2:
+    - Added:
+        - Wheels for Python 3.13 and 3.14.
+    - Fixed:
+        - Compatibility with ASE >= 3.26, which replaced :code:`Atoms._get_constraints` with :code:`Atoms.constraints`. See issue `#160 <https://github.com/SINGROUP/dscribe/issues/160>`_.
+        - Compilation error with compilers that do not define the non-standard :code:`uint` type.
+
  - 2.1.1:
     - Added:
         - Better validation of the input system, including checks and possible normalization of positions, cell, atomic numbers and periodic boundary conditions.

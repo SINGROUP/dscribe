@@ -6,19 +6,19 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building similarity kernels from local environments &mdash; DScribe 2.1.x documentation</title>
+  <title>Building similarity kernels from local environments &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../_static/js/versions.js?v=413e22da"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -108,7 +108,7 @@ individual local atomic environments, but additional tools are needed to make
 comparison of entire structures based on local environments.
 This tutorial goes through two different strategies for building such global
 similarity measures by comparing local atomic environments between structures.
-For more insight, see <span id="id1">[<a class="reference internal" href="#id11" title="Sandip De, Albert P. Bartók, Gábor Csányi, and Michele Ceriotti. Comparing molecules and solids across structural and alchemical space. Phys. Chem. Chem. Phys., 18(20):13754–13769, 2016. arXiv:1601.04077.">1</a>]</span>.</p>
+For more insight, see <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id11" title="Sandip De, Albert P. Bartók, Gábor Csányi, and Michele Ceriotti. Comparing molecules and solids across structural and alchemical space. Phys. Chem. Chem. Phys., 18(20):13754–13769, 2016. arXiv:1601.04077.">1</a>]</span>.</p>
 <section id="average-kernel">
 <h2>Average kernel<a class="headerlink" href="#average-kernel" title="Link to this heading"></a></h2>
 <p>The simplest approach is to average over the local contributions to create a
@@ -129,22 +129,22 @@ metric:</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecule</span>
 
 <span class="c1"># We will compare two similar molecules</span>
-<span class="n">a</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O2&quot;</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O2"</span><span class="p">)</span>
 
 <span class="c1"># First we will have to create the features for atomic environments. Lets</span>
 <span class="c1"># use SOAP.</span>
-<span class="n">desc</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">r_cut</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">n_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;mode&quot;</span><span class="p">:</span><span class="s2">&quot;off&quot;</span><span class="p">},</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">desc</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">r_cut</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">n_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">"mode"</span><span class="p">:</span><span class="s2">"off"</span><span class="p">},</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">a_features</span> <span class="o">=</span> <span class="n">desc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="n">b_features</span> <span class="o">=</span> <span class="n">desc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
 
 <span class="c1"># Calculates the similarity with an average kernel and a linear metric. The</span>
 <span class="c1"># result will be a full similarity matrix.</span>
-<span class="n">re</span> <span class="o">=</span> <span class="n">AverageKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">AverageKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">)</span>
 <span class="n">re_kernel</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">a_features</span><span class="p">,</span> <span class="n">b_features</span><span class="p">])</span>
 
 <span class="c1"># Any metric supported by scikit-learn will work: e.g. a Gaussian:</span>
-<span class="n">re</span> <span class="o">=</span> <span class="n">AverageKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">AverageKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"rbf"</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">re_kernel</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">a_features</span><span class="p">,</span> <span class="n">b_features</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -171,12 +171,12 @@ again be calculated with any pairwise metric (e.g. linear, gaussian).</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize</span>
 
 <span class="c1"># We will compare two similar molecules</span>
-<span class="n">a</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O2&quot;</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O2"</span><span class="p">)</span>
 
 <span class="c1"># First we will have to create the features for atomic environments. Lets</span>
 <span class="c1"># use SOAP.</span>
-<span class="n">desc</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">],</span> <span class="n">r_cut</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">n_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;mode&quot;</span><span class="p">:</span><span class="s2">&quot;off&quot;</span><span class="p">},</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">desc</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">],</span> <span class="n">r_cut</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">n_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l_max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">"mode"</span><span class="p">:</span><span class="s2">"off"</span><span class="p">},</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">a_features</span> <span class="o">=</span> <span class="n">desc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="n">b_features</span> <span class="o">=</span> <span class="n">desc</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
 
@@ -188,11 +188,11 @@ again be calculated with any pairwise metric (e.g. linear, gaussian).</p>
 
 <span class="c1"># Calculates the similarity with the REMatch kernel and a linear metric. The</span>
 <span class="c1"># result will be a full similarity matrix.</span>
-<span class="n">re</span> <span class="o">=</span> <span class="n">REMatchKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">REMatchKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
 <span class="n">re_kernel</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">a_features</span><span class="p">,</span> <span class="n">b_features</span><span class="p">])</span>
 
 <span class="c1"># Any metric supported by scikit-learn will work: e.g. a Gaussian.</span>
-<span class="n">re</span> <span class="o">=</span> <span class="n">REMatchKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">REMatchKernel</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"rbf"</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
 <span class="n">re_kernel</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">a_features</span><span class="p">,</span> <span class="n">b_features</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -243,8 +243,7 @@ again be calculated with any pairwise metric (e.g. linear, gaussian).</p>
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

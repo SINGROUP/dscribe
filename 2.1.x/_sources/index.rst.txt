@@ -1,11 +1,11 @@
 DScribe
 =======
 
-.. image:: https://github.com/SINGROUP/dscribe/actions/workflows/actions.yml/badge.svg
-    :target: https://github.com/SINGROUP/dscribe/actions/workflows/actions.yml/badge.svg
+.. image:: https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml/badge.svg
+    :target: https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml
 
-.. image:: https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=master
-    :target: https://coveralls.io/github/SINGROUP/dscribe?branch=master
+.. image:: https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=main
+    :target: https://coveralls.io/github/SINGROUP/dscribe?branch=main
 
 .. image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
     :target: https://github.com/astral-sh/ruff

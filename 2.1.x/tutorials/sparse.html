@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sparse output &mdash; DScribe 2.1.x documentation</title>
+  <title>Sparse output &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../_static/js/versions.js?v=413e22da"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
@@ -118,23 +118,23 @@ functions from the sparse library. The following example demonstrates this:</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecule</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.descriptors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SOAP</span>
 
-<span class="c1"># Let&#39;s create SOAP feature vectors for two structures and all positions. If</span>
+<span class="c1"># Let's create SOAP feature vectors for two structures and all positions. If</span>
 <span class="c1"># the output sizes are the same for each structure, a single 3D array is</span>
 <span class="c1"># created.</span>
 <span class="n">soap</span> <span class="o">=</span> <span class="n">SOAP</span><span class="p">(</span>
-    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">],</span>
+    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">],</span>
     <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">r_cut</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="n">n_max</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
     <span class="n">l_max</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="n">average</span><span class="o">=</span><span class="s2">&quot;off&quot;</span><span class="p">,</span>
+    <span class="n">average</span><span class="o">=</span><span class="s2">"off"</span><span class="p">,</span>
     <span class="n">sparse</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
-<span class="n">soap_features</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">&quot;CO2&quot;</span><span class="p">)])</span>
+<span class="n">soap_features</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">molecule</span><span class="p">(</span><span class="s2">"H2O"</span><span class="p">),</span> <span class="n">molecule</span><span class="p">(</span><span class="s2">"CO2"</span><span class="p">)])</span>
 
 <span class="c1"># Save the output to disk and load it back.</span>
-<span class="n">sparse</span><span class="o">.</span><span class="n">save_npz</span><span class="p">(</span><span class="s2">&quot;soap.npz&quot;</span><span class="p">,</span> <span class="n">soap_features</span><span class="p">)</span>
-<span class="n">soap_features</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">load_npz</span><span class="p">(</span><span class="s2">&quot;soap.npz&quot;</span><span class="p">)</span>
+<span class="n">sparse</span><span class="o">.</span><span class="n">save_npz</span><span class="p">(</span><span class="s2">"soap.npz"</span><span class="p">,</span> <span class="n">soap_features</span><span class="p">)</span>
+<span class="n">soap_features</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">load_npz</span><span class="p">(</span><span class="s2">"soap.npz"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -201,8 +201,7 @@ call the <code class="code docutils literal notranslate"><span class="pre">tocsr
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });

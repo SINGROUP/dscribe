@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dscribe.descriptors.descriptorglobal &mdash; DScribe 2.1.x documentation</title>
+  <title>dscribe.descriptors.descriptorglobal &mdash; DScribe 2.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/style.css?v=7d1ac55c" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c41997dc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=179ab080"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="../../../_static/js/versions.js?v=413e22da"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../../about.html" />
@@ -79,21 +79,19 @@
            <div itemprop="articleBody">
              
   <h1>Source code for dscribe.descriptors.descriptorglobal</h1><div class="highlight"><pre>
-<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;Copyright 2019 DScribe developers</span>
-<span class="sd">Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span></span><span class="sd">"""Copyright 2019 DScribe developers</span>
+<span class="sd">Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="sd">you may not use this file except in compliance with the License.</span>
 <span class="sd">You may obtain a copy of the License at</span>
 <span class="sd">    http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="sd">Unless required by applicable law or agreed to in writing, software</span>
-<span class="sd">distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="sd">distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="sd">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="sd">See the License for the specific language governing permissions and</span>
 <span class="sd">limitations under the License.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ase</span><span class="w"> </span><span class="kn">import</span> <span class="n">Atoms</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dscribe.descriptors.descriptor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Descriptor</span>
@@ -103,7 +101,7 @@
 <div class="viewcode-block" id="DescriptorGlobal">
 <a class="viewcode-back" href="../../../doc/dscribe.descriptors.html#dscribe.descriptors.descriptorglobal.DescriptorGlobal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DescriptorGlobal</span><span class="p">(</span><span class="n">Descriptor</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;An abstract base class for all global descriptors.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""An abstract base class for all global descriptors."""</span>
 
 <div class="viewcode-block" id="DescriptorGlobal.derivatives">
 <a class="viewcode-back" href="../../../doc/dscribe.descriptors.html#dscribe.descriptors.descriptorglobal.DescriptorGlobal.derivatives">[docs]</a>
@@ -112,13 +110,13 @@
         <span class="n">system</span><span class="p">,</span>
         <span class="n">include</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
         <span class="n">return_descriptor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="n">only_physical_cores</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the descriptor derivatives for the given system(s).</span>
+<span class="w">        </span><span class="sd">"""Return the descriptor derivatives for the given system(s).</span>
 <span class="sd">        Args:</span>
 <span class="sd">            system (:class:`ase.Atoms` or list of :class:`ase.Atoms`): One or</span>
 <span class="sd">                many atomic structures.</span>
@@ -126,14 +124,14 @@
 <span class="sd">                When calculating descriptor for multiple systems, provide</span>
 <span class="sd">                either a one-dimensional list that if applied to all systems or</span>
 <span class="sd">                a two-dimensional list of indices. Cannot be provided together</span>
-<span class="sd">                with &#39;exclude&#39;.</span>
+<span class="sd">                with 'exclude'.</span>
 <span class="sd">            exclude (list): Indices of atoms not to compute the derivatives on.</span>
 <span class="sd">                When calculating descriptor for multiple systems, provide</span>
 <span class="sd">                either a one-dimensional list that if applied to all systems or</span>
 <span class="sd">                a two-dimensional list of indices. Cannot be provided together</span>
-<span class="sd">                with &#39;include&#39;.</span>
+<span class="sd">                with 'include'.</span>
 <span class="sd">            method (str): The method for calculating the derivatives. Supports</span>
-<span class="sd">                &#39;numerical&#39; and &#39;auto&#39;. Defaults to using &#39;auto&#39; which corresponds</span>
+<span class="sd">                'numerical' and 'auto'. Defaults to using 'auto' which corresponds</span>
 <span class="sd">                to the the most efficient available method.</span>
 <span class="sd">            return_descriptor (bool): Whether to also calculate the descriptor</span>
 <span class="sd">                in the same function call. Notice that it typically is faster</span>
@@ -165,7 +163,7 @@
 <span class="sd">            is same as the order of atoms in the given system. The third</span>
 <span class="sd">            dimension goes over the cartesian components, x, y and z. The</span>
 <span class="sd">            fourth dimension goes over the features in the default order.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">validate_derivatives_method</span><span class="p">(</span><span class="n">method</span><span class="p">)</span>
 
         <span class="c1"># Check input validity</span>
@@ -182,14 +180,14 @@
         <span class="n">n_inc</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">include</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">n_inc</span> <span class="o">!=</span> <span class="n">n_samples</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;The given number of includes does not match the given &quot;</span>
-                <span class="s2">&quot;number of systems.&quot;</span>
+                <span class="s2">"The given number of includes does not match the given "</span>
+                <span class="s2">"number of systems."</span>
             <span class="p">)</span>
         <span class="n">n_exc</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">exclude</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">n_exc</span> <span class="o">!=</span> <span class="n">n_samples</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;The given number of excludes does not match the given &quot;</span>
-                <span class="s2">&quot;number of systems.&quot;</span>
+                <span class="s2">"The given number of excludes does not match the given "</span>
+                <span class="s2">"number of systems."</span>
             <span class="p">)</span>
 
         <span class="c1"># Determine the atom indices that are displaced</span>
@@ -249,16 +247,16 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">system</span><span class="p">,</span>
         <span class="n">indices</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;numerical&quot;</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"numerical"</span><span class="p">,</span>
         <span class="n">return_descriptor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the derivatives for the given system.</span>
+<span class="w">        </span><span class="sd">"""Return the derivatives for the given system.</span>
 <span class="sd">        Args:</span>
 <span class="sd">            system (:class:`ase.Atoms`): Atomic structure.</span>
 <span class="sd">            indices (list): Indices of atoms for which the derivatives will be</span>
 <span class="sd">                computed for.</span>
 <span class="sd">            method (str): The method for calculating the derivatives. Supports</span>
-<span class="sd">                &#39;numerical&#39;.</span>
+<span class="sd">                'numerical'.</span>
 <span class="sd">            return_descriptor (bool): Whether to also calculate the descriptor</span>
 <span class="sd">                in the same function call. This is true by default as it</span>
 <span class="sd">                typically is faster to calculate both in one go.</span>
@@ -271,7 +269,7 @@
 <span class="sd">            as the order of atoms in the given system. The second dimension</span>
 <span class="sd">            goes over the cartesian components, x, y and z. The last dimension</span>
 <span class="sd">            goes over the features in the default order.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">n_indices</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
 
         <span class="c1"># Initialize numpy arrays for storing the descriptor and derivatives.</span>
@@ -282,9 +280,9 @@
             <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_indices</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;numerical&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"numerical"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">derivatives_numerical</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">system</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">return_descriptor</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;analytical&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"analytical"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">derivatives_analytical</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">system</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">return_descriptor</span><span class="p">)</span>
 
         <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
@@ -305,7 +303,7 @@
         <span class="n">indices</span><span class="p">,</span>
         <span class="n">return_descriptor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the numerical derivatives for the given system. This is the</span>
+<span class="w">        </span><span class="sd">"""Return the numerical derivatives for the given system. This is the</span>
 <span class="sd">        default numerical implementation using python. You should overwrite this</span>
 <span class="sd">        with a more optimized method whenever possible.</span>
 
@@ -318,7 +316,7 @@
 <span class="sd">            return_descriptor (bool): Whether to also calculate the descriptor</span>
 <span class="sd">                in the same function call. This is true by default as it</span>
 <span class="sd">                typically is faster to calculate both in one go.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">h</span> <span class="o">=</span> <span class="mf">0.0001</span>
         <span class="n">n_atoms</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">system</span><span class="p">)</span>
         <span class="n">n_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_features</span><span class="p">()</span>
@@ -392,8 +390,7 @@
         <dt>Versions</dt>
       </dl>
     </div>
-  </div>
-<script>
+  </div><script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
