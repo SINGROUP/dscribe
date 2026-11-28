@@ -20,6 +20,7 @@ from conftest import (
     assert_symmetries,
     get_simple_finite,
 )
+from scipy.integrate import trapezoid
 
 from dscribe.descriptors import SOAP
 
@@ -881,7 +882,7 @@ def test_rbf_orthonormality():
     for l in range(l_max + 1):
         for i in range(n_max):
             for j in range(n_max):
-                overlap = np.trapezoid(
+                overlap = trapezoid(
                     rspace**2 * functions[i, l, :] * functions[j, l, :],
                     dx=(r_cut + 5) / nr,
                 )

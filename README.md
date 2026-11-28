@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/SINGROUP/dscribe/master/logo/dscribe_logo.png" width="400">
 
-![Build status](https://github.com/SINGROUP/dscribe/actions/workflows/actions.yml/badge.svg)
+[![CI](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml/badge.svg)](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml)
 [![Coverage Status](https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=master)](https://coveralls.io/github/SINGROUP/dscribe?branch=master)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 

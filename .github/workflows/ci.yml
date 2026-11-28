@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  FORCE_COLOR: "1"
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: pre-commit (ruff, formatting, whitespace)
+        run: uvx pre-commit run --all-files --show-diff-on-failure
+
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    # Pre-release Python versions are allowed to fail until the scientific
+    # stack (numba in particular, needed by sparse) publishes wheels for them.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        experimental: [false]
+        coverage: [false]
+        include:
+          - { os: ubuntu-latest, python-version: "3.13", experimental: false, coverage: true }
+          - { os: macos-latest, python-version: "3.13", experimental: false, coverage: false }
+          - { os: windows-latest, python-version: "3.13", experimental: false, coverage: false }
+          - { os: ubuntu-latest, python-version: "3.15", experimental: true, coverage: false }
+        exclude:
+          # Covered by the coverage cell above
+          - { os: ubuntu-latest, python-version: "3.13", experimental: false, coverage: false }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      # Tests run against a regular (non-editable) install so that the compiled
+      # extension is exercised exactly as users get it. The coverage cell uses an
+      # editable install so that coverage reports point at the repository files.
+      - name: Install
+        run: uv sync --group test ${{ !matrix.coverage && '--no-editable' || '' }}
+      - name: Test
+        if: ${{ !matrix.coverage }}
+        run: uv run --no-sync pytest
+      - name: Test with coverage
+        if: ${{ matrix.coverage }}
+        run: uv run --no-sync pytest --cov --cov-report=lcov:coverage.lcov --cov-report=term
+      - name: Upload coverage to Coveralls
+        if: ${{ matrix.coverage }}
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage.lcov
+
+  min-deps:
+    name: test (minimum dependency versions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.10"
+      # The runtime dependencies are passed in as direct requirements so that
+      # `lowest-direct` resolves each of them to its declared lower bound.
+      - name: Install lowest supported dependency versions
+        run: |
+          uv venv
+          uv pip install --resolution lowest-direct -r pyproject.toml --group test
+          uv pip install --no-deps .
+          uv pip list
+      - name: Test
+        run: uv run --no-sync --no-project pytest
+
+  sdist:
+    name: build and test sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.13"
+      - name: Build sdist
+        run: uv build --sdist
+      - name: Check metadata
+        run: uvx twine check --strict dist/*
+      # Installing from the sdist checks that it contains everything needed to
+      # compile the extension (C++ sources, headers and the Eigen submodule).
+      - name: Install from sdist
+        run: |
+          uv venv
+          uv pip install dist/*.tar.gz --group test
+      - name: Test
+        run: uv run --no-sync --no-project pytest
