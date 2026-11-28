@@ -245,7 +245,9 @@ def test_cell_list():
             indices_naive = indices_naive[indices_naive != idx]
             distances_naive = all_distances_naive[idx, indices_naive]
             assert np.array_equal(indices, indices_naive)
-            assert np.allclose(distances, distances_naive, atol=1e-16, rtol=1e-16)
+            # Not exact: numpy picks CPU-dependent SIMD code paths, which can
+            # change the last bit of the reference distances.
+            assert np.allclose(distances, distances_naive, atol=0, rtol=1e-12)
 
     # Triclinic finite system: cell > cutoff
     system = Atoms(
@@ -279,7 +281,7 @@ def test_cell_list():
             indices_naive = indices_naive[indices_naive != idx]
             distances_naive = all_distances_naive[idx, indices_naive]
             assert np.array_equal(indices, indices_naive)
-            assert np.allclose(distances, distances_naive, atol=1e-16, rtol=1e-16)
+            assert np.allclose(distances, distances_naive, atol=0, rtol=1e-12)
 
     # System smaller than cutoff
     system = Atoms(
