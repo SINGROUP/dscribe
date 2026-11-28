@@ -1,7 +1,7 @@
-import sys
 import os
-from pathlib import Path
+import sys
 from importlib import import_module
+from pathlib import Path
 
 
 def test_examples():
@@ -30,7 +30,7 @@ def test_examples():
                 parts = parts.rsplit("/", 1)
                 if len(parts) != 1:
                     folder = parts[0]
-                    cwd = "{}/{}".format(example_root, folder)
+                    cwd = f"{example_root}/{folder}"
                 else:
                     cwd = example_root
                 os.chdir(cwd)

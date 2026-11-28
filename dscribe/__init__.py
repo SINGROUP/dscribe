@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,3 +21,8 @@ try:
     __version__ = version("dscribe")
 except PackageNotFoundError:  # pragma: no cover - running from a source tree
     __version__ = "unknown"
+
+__all__ = [
+    "System",
+    "__version__",
+]

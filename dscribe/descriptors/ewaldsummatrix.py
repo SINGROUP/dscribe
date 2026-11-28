@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,13 +16,11 @@ limitations under the License.
 import math
 
 import numpy as np
-
 from ase import Atoms
-
 from scipy.special import erfc
 
-from dscribe.descriptors.descriptormatrix import DescriptorMatrix
 from dscribe.core.lattice import Lattice
+from dscribe.descriptors.descriptormatrix import DescriptorMatrix
 
 
 class EwaldSumMatrix(DescriptorMatrix):
@@ -126,7 +123,7 @@ class EwaldSumMatrix(DescriptorMatrix):
                 var_dict[var_new] = loc[var_old]
                 if loc.get(var_new) is not None:
                     raise ValueError(
-                        "Please provide only either {} or {}.".format(var_new, var_old)
+                        f"Please provide only either {var_new} or {var_old}."
                     )
             else:
                 var_dict[var_new] = loc[var_new]
@@ -138,8 +135,8 @@ class EwaldSumMatrix(DescriptorMatrix):
         for s in system:
             if len(s) > self.n_atoms_max:
                 raise ValueError(
-                    "One of the given systems has more atoms ({}) than allowed "
-                    "by n_atoms_max ({}).".format(len(s), self.n_atoms_max)
+                    f"One of the given systems has more atoms ({len(s)}) than allowed "
+                    f"by n_atoms_max ({self.n_atoms_max})."
                 )
 
         # Combine input arguments

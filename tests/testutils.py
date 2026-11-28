@@ -1,13 +1,14 @@
+from pathlib import Path
+
 import numpy as np
 import scipy
-from pathlib import Path
+from ase import Atoms
+from conftest import get_simple_finite
+from joblib import Parallel, delayed
 from scipy.integrate import tplquad
 from scipy.linalg import sqrtm
-from ase import Atoms
 
 from dscribe.descriptors import SOAP
-from joblib import Parallel, delayed
-from conftest import get_simple_finite
 
 folder = Path(__file__).parent
 
@@ -200,15 +201,6 @@ def coefficients_gto(system, centers, args):
     """
     n_max = args["n_max"]
     l_max = args["l_max"]
-    r_cut = args["r_cut"]
-    sigma = args["sigma"]
-    weighting = args.get("weighting")
-
-    positions = system.get_positions()
-    symbols = system.get_chemical_symbols()
-    atomic_numbers = system.get_atomic_numbers()
-    species_ordered = sorted(list(set(atomic_numbers)))
-    n_elems = len(species_ordered)
 
     # Calculate the weights and decays of the radial basis functions.
     soap = SOAP(**args)
@@ -230,7 +222,6 @@ def coefficients_polynomial(system, centers, args):
     """
     n_max = args["n_max"]
     r_cut = args["r_cut"]
-    atomic_numbers = system.get_atomic_numbers()
 
     # Calculate the overlap of the different polynomial functions in a
     # matrix S. These overlaps defined through the dot product over the

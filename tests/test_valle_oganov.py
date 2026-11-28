@@ -1,18 +1,18 @@
-import pytest
 import numpy as np
+import pytest
 from conftest import (
+    assert_derivatives,
+    assert_derivatives_exclude,
+    assert_derivatives_include,
     assert_n_features,
     assert_no_system_modification,
-    assert_sparse,
     assert_parallellization,
+    assert_sparse,
     assert_symmetries,
-    assert_derivatives,
-    assert_derivatives_include,
-    assert_derivatives_exclude,
     get_simple_finite,
 )
-from dscribe.descriptors import ValleOganov, MBTR
 
+from dscribe.descriptors import MBTR, ValleOganov
 
 # =============================================================================
 # Utilities

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,7 +16,7 @@ limitations under the License.
 import numpy as np
 
 
-class Lattice(object):
+class Lattice:
     """
     A lattice object.  Essentially a matrix with conversion matrices. In
     general, it is assumed that length units are in Angstroms and angles are in

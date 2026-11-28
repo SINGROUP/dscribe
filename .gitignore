@@ -102,3 +102,5 @@ examples/**/*.pt
 .ruff_cache/
 wheelhouse/
 uv.lock
+# Images written by the example scripts
+examples/visualization/*.png

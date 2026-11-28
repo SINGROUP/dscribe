@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,8 +13,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-import numpy as np
 import ase.data
+import numpy as np
 
 
 def symbols_to_numbers(symbols):
@@ -34,8 +33,8 @@ def symbols_to_numbers(symbols):
         number = ase.data.atomic_numbers.get(symbol)
         if number is None:
             raise ValueError(
-                "Given chemical symbol {} is invalid and doesn't have an atomic"
-                " number associated with it.".format(symbol)
+                f"Given chemical symbol {symbol} is invalid and doesn't have an atomic"
+                " number associated with it."
             )
         numbers.append(number)
 

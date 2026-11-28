@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,11 +14,9 @@ limitations under the License.
 """
 
 import numpy as np
-
 import scipy.sparse
-from scipy.spatial.distance import cdist
-
 from ase import Atoms
+from scipy.spatial.distance import cdist
 
 
 def get_adjacency_matrix(radius, pos1, pos2=None, output_type="coo_matrix"):

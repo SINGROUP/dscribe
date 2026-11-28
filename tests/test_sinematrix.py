@@ -1,21 +1,22 @@
-import pytest
 import numpy as np
+import pytest
 from ase import Atoms
 from conftest import (
-    assert_n_features,
-    assert_matrix_descriptor_exceptions,
-    assert_matrix_descriptor_sorted,
-    assert_matrix_descriptor_eigenspectrum,
-    assert_matrix_descriptor_random,
-    assert_no_system_modification,
-    assert_sparse,
-    assert_parallellization,
-    assert_symmetries,
     assert_derivatives,
-    assert_derivatives_include,
     assert_derivatives_exclude,
+    assert_derivatives_include,
+    assert_matrix_descriptor_eigenspectrum,
+    assert_matrix_descriptor_exceptions,
+    assert_matrix_descriptor_random,
+    assert_matrix_descriptor_sorted,
+    assert_n_features,
+    assert_no_system_modification,
+    assert_parallellization,
+    assert_sparse,
+    assert_symmetries,
     get_simple_finite,
 )
+
 from dscribe.descriptors import SineMatrix
 
 
@@ -164,17 +165,17 @@ def test_unit_cells():
 
     molecule.set_cell([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
     with pytest.raises(ValueError):
-        nocell = desc.create(molecule)
+        desc.create(molecule)
 
     molecule.set_pbc(True)
     molecule.set_cell([[20.0, 0.0, 0.0], [0.0, 30.0, 0.0], [0.0, 0.0, 40.0]])
 
-    largecell = desc.create(molecule)
+    desc.create(molecule)
 
     molecule.set_cell([[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]])
 
-    cubic_cell = desc.create(molecule)
+    desc.create(molecule)
 
     molecule.set_cell([[0.0, 2.0, 2.0], [2.0, 0.0, 2.0], [2.0, 2.0, 0.0]])
 
-    triclinic_smallcell = desc.create(molecule)
+    desc.create(molecule)

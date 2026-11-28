@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,9 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-from ase import Atoms
 import ase.geometry
 import numpy as np
+from ase import Atoms
+
 import dscribe.utils.geometry
 
 
@@ -192,7 +192,7 @@ class System(Atoms):
 
         .. math::
 
-            A_{ij} = \lvert \mathbf{r}_i - \mathbf{r}_j \\rvert
+            A_{ij} = \\lvert \\mathbf{r}_i - \\mathbf{r}_j \\rvert
 
         For periodic systems the distance of an atom from itself is the
         smallest displacement of an atom from one of it's periodic copies, and
@@ -234,7 +234,7 @@ class System(Atoms):
 
         .. math::
 
-            A_{ij} = \\frac{1}{\lvert \mathbf{r}_i - \mathbf{r}_j \\rvert }
+            A_{ij} = \\frac{1}{\\lvert \\mathbf{r}_i - \\mathbf{r}_j \\rvert }
 
         For periodic systems the distance of an atom from itself is the
         smallest displacement of an atom from one of it's periodic copies, and

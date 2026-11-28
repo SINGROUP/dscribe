@@ -1,13 +1,15 @@
-import math
 import itertools
+import math
+
 import numpy as np
-import sparse
 import pytest
 import scipy
 import scipy.stats
-from scipy.signal import find_peaks
+import sparse
 from ase import Atoms
-from ase.build import molecule, bulk
+from ase.build import bulk, molecule
+from scipy.signal import find_peaks
+
 from dscribe.descriptors.descriptorlocal import DescriptorLocal
 
 """

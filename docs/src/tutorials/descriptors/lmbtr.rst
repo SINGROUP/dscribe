@@ -7,7 +7,7 @@ differences compared to MBTR are:
 
   - Only geometry functions with degree :math:`k>1` are available. Encoding the species present within
     a local region is quite tricky, and would essentially require some kind of
-    distance information to weight the contribution of species correctly, making any 
+    distance information to weight the contribution of species correctly, making any
     :math:`k=1` geometry function more closer to :math:`k=2`.
   - LMBTR uses the chemical species X (atomic number 0) for the central
     position. This makes it possible to also encode spatial locations that are
@@ -98,4 +98,3 @@ automatic adsorption site classifier with machine learning.
 .. bibliography:: ../../references.bib
    :style: unsrt
    :filter: docname in docnames
-

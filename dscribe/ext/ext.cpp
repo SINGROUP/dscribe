@@ -108,7 +108,7 @@ PYBIND11_MODULE(ext, m) {
                 return p;
             }
         ));
- 
+
     // MBTR
     py::class_<MBTR>(m, "MBTRWrapper", py::module_local())
         .def(py::init< map<int,int>, int , vector<vector<int>>  >())

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,18 +13,17 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-import sys
 import math
-import numpy as np
+import sys
 
-from ase import Atoms
 import ase.data
+import numpy as np
+from ase import Atoms
 
+import dscribe.utils.geometry
 from dscribe.core import System
 from dscribe.descriptors.descriptorglobal import DescriptorGlobal
 from dscribe.ext import MBTRWrapper
-import dscribe.utils.geometry
-
 
 k1_geometry_functions = set(["atomic_number"])
 k2_geometry_functions = set(["distance", "inverse_distance"])
@@ -145,7 +143,7 @@ class MBTR(DescriptorGlobal):
         sparse=False,
         dtype="float64",
     ):
-        """
+        r"""
         Args:
             geometry (dict): Setup the geometry function.
                 For example::
@@ -462,8 +460,8 @@ class MBTR(DescriptorGlobal):
         k = len(species)
         if self.k is not k:
             raise ValueError(
-                "Cannot retrieve the location for {}, as the term k={} has not "
-                "been specified.".format(species, k)
+                f"Cannot retrieve the location for {species}, as the term k={k} has not "
+                "been specified."
             )
 
         # Change chemical elements into atomic numbers
@@ -473,7 +471,7 @@ class MBTR(DescriptorGlobal):
                 try:
                     specie = ase.data.atomic_numbers[specie]
                 except KeyError:
-                    raise ValueError("Invalid chemical species: {}".format(specie))
+                    raise ValueError(f"Invalid chemical species: {specie}")
             numbers.append(specie)
 
         # Check that species exists
@@ -893,9 +891,7 @@ class MBTR(DescriptorGlobal):
         """
         methods = {"numerical", "analytical", "auto"}
         if method not in methods:
-            raise ValueError(
-                "Invalid method specified. Please choose from: {}".format(methods)
-            )
+            raise ValueError(f"Invalid method specified. Please choose from: {methods}")
 
         if method == "numerical":
             return method
@@ -905,9 +901,7 @@ class MBTR(DescriptorGlobal):
             supported_normalization = ["none", "n_atoms", "valle_oganov"]
             if self.normalization not in supported_normalization:
                 raise ValueError(
-                    "Analytical derivatives not implemented for normalization option '{}'. Please choose from: {}".format(
-                        self.normalization, supported_normalization
-                    )
+                    f"Analytical derivatives not implemented for normalization option '{self.normalization}'. Please choose from: {supported_normalization}"
                 )
             # Derivatives are not currently implemented for all k3 options
             if self.k == 3:

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Copyright 2019 DScribe developers
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,9 +14,8 @@ limitations under the License.
 """
 
 import numpy as np
-from numpy.random import RandomState
-
 import sparse
+from numpy.random import RandomState
 
 from dscribe.descriptors.descriptorglobal import DescriptorGlobal
 

@@ -27,7 +27,7 @@ DescriptorGlobal::DescriptorGlobal(bool periodic, string average, double cutoff,
 }
 
 void DescriptorGlobal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> cell,
@@ -46,7 +46,7 @@ void DescriptorGlobal::create(
 }
 
 void DescriptorGlobal::create(
-    py::array_t<double> out, 
+    py::array_t<double> out,
     System &system,
     bool return_descriptor,
     bool return_derivatives
@@ -58,8 +58,8 @@ void DescriptorGlobal::create(
 }
 
 void DescriptorGlobal::derivatives_numerical(
-    py::array_t<double> derivatives, 
-    py::array_t<double> descriptor, 
+    py::array_t<double> derivatives,
+    py::array_t<double> descriptor,
     py::array_t<double> positions,
     py::array_t<int> atomic_numbers,
     py::array_t<double> cell,

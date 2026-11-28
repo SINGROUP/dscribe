@@ -46,7 +46,7 @@ Typical workflow
    with atomic structures as it provides convenient ways to read, write, create and
    manipulate them. The first step is thus to transform your
    atomic structures into `ASE Atoms
-   <https://wiki.fysik.dtu.dk/ase/ase/atoms.html>`_. 
+   <https://wiki.fysik.dtu.dk/ase/ase/atoms.html>`_.
 
    For example:
 

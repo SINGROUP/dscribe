@@ -1,19 +1,18 @@
 import math
 
+import ase.data
 import numpy as np
 import pytest
-from ase.lattice.cubic import SimpleCubicFactory
-from ase.build import bulk
-import ase.data
 from ase import Atoms
+from ase.build import bulk
+from ase.lattice.cubic import SimpleCubicFactory
 from scipy.special import erf
 
+import dscribe.ext
 from dscribe.core import System
 from dscribe.descriptors import ACSF, SOAP
-from dscribe.utils.species import symbols_to_numbers
 from dscribe.utils.geometry import get_extended_system
-import dscribe.ext
-
+from dscribe.utils.species import symbols_to_numbers
 
 H2O = Atoms(
     cell=[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
