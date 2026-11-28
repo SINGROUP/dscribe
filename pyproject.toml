@@ -101,9 +101,10 @@ skip = ["*-manylinux_i686", "*-musllinux_i686"]
 test-sources = ["tests", "pyproject.toml"]
 test-requires = ["pytest>=8"]
 test-command = "pytest tests/test_soap.py tests/test_coulombmatrix.py tests/test_kernels.py"
-# numba (required by sparse) has no musllinux or 32-bit Windows wheels, so the
-# test environment cannot be installed there.
-test-skip = "*-musllinux_* *-win32"
+# numba (required by sparse) has no musllinux, 32-bit Windows or (since numba
+# 0.63 / llvmlite 0.46) Intel macOS wheels, so the test environment cannot be
+# installed there.
+test-skip = "*-musllinux_* *-win32 *-macosx_x86_64"
 
 [tool.cibuildwheel.macos]
 # C++17 aligned allocation (used by Eigen) requires macOS 10.13
