@@ -49,11 +49,19 @@ def update_versions_json(path, version):
     for alias in ALIASES:
         if alias not in names:
             entries.append(
-                {"versionNumber": alias, "description": "", "url": f"{BASE_URL}/{alias}"}
+                {
+                    "versionNumber": alias,
+                    "description": "",
+                    "url": f"{BASE_URL}/{alias}",
+                }
             )
     if version not in names:
         entries.append(
-            {"versionNumber": version, "description": "", "url": f"{BASE_URL}/{version}"}
+            {
+                "versionNumber": version,
+                "description": "",
+                "url": f"{BASE_URL}/{version}",
+            }
         )
     # Aliases first, then versions from newest to oldest.
     aliases = [e for e in entries if e["versionNumber"] in ALIASES]
