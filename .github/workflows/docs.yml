@@ -5,7 +5,7 @@ name: Docs
 # checked also publish it to the gh-pages branch, under the folder X.Y.x.
 on:
   push:
-    branches: [master]
+    branches: [main]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:

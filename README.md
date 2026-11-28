@@ -1,7 +1,7 @@
-<img src="https://raw.githubusercontent.com/SINGROUP/dscribe/master/logo/dscribe_logo.png" width="400">
+<img src="https://raw.githubusercontent.com/SINGROUP/dscribe/main/logo/dscribe_logo.png" width="400">
 
 [![CI](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml/badge.svg)](https://github.com/SINGROUP/dscribe/actions/workflows/ci.yml)
-[![Coverage Status](https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=master)](https://coveralls.io/github/SINGROUP/dscribe?branch=master)
+[![Coverage Status](https://coveralls.io/repos/github/SINGROUP/dscribe/badge.svg?branch=main)](https://coveralls.io/github/SINGROUP/dscribe?branch=main)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 DScribe is a Python package for transforming atomic structures into fixed-size
