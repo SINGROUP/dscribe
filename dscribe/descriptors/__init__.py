@@ -20,6 +20,7 @@ from dscribe.descriptors.lmbtr import LMBTR
 from dscribe.descriptors.mbtr import MBTR
 from dscribe.descriptors.sinematrix import SineMatrix
 from dscribe.descriptors.soap import SOAP
+from dscribe.descriptors.soma import SOMA
 from dscribe.descriptors.valleoganov import ValleOganov
 
 __all__ = [
@@ -30,5 +31,6 @@ __all__ = [
     "MBTR",
     "SineMatrix",
     "SOAP",
+    "SOMA",
     "ValleOganov",
 ]

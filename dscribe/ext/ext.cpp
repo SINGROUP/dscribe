@@ -21,6 +21,7 @@ limitations under the License.
 #include "celllist.h"
 #include "coulombmatrix.h"
 #include "soap.h"
+#include "soma.h"
 #include "acsf.h"
 #include "mbtr.h"
 #include "geometry.h"
@@ -70,6 +71,10 @@ PYBIND11_MODULE(ext, m) {
         .def("create", overload_cast_<py::array_t<double>, py::array_t<double>, py::array_t<int>, py::array_t<double>, py::array_t<bool>, py::array_t<double> >()(&DescriptorLocal::create))
         .def("create", overload_cast_<py::array_t<double>, py::array_t<double>, py::array_t<int>, py::array_t<double>, CellList>()(&SOAPPolynomial::create))
         .def("derivatives_numerical", &SOAPPolynomial::derivatives_numerical);
+
+    // SOMA
+    m.def("soma_general", &soma::somaGeneral, "SOMA with a general radial basis set.");
+    m.def("soma_general_gto", &soma::somaGeneralGTO, "SOMA with a GTO radial basis.");
 
     // ACSF
     py::class_<ACSF>(m, "ACSFWrapper", py::module_local())

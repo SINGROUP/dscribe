@@ -26,7 +26,7 @@ class BuildExt(build_ext):
 ext_modules = [
     Pybind11Extension(
         "dscribe.ext",
-        sorted(glob("dscribe/ext/*.cpp")),
+        sorted(glob("dscribe/ext/*.cpp") + glob("dscribe/ext/cg/src/*.cpp")),
         include_dirs=[
             # Path to Eigen headers
             "dependencies/eigen",

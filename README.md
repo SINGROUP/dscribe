@@ -59,6 +59,7 @@ der, des = soap_desc.derivatives(samples, return_descriptor=True)
  | Ewald matrix                                  | :heavy_check_mark: | :heavy_check_mark: |
  | Atom-centered Symmetry Functions (ACSF)       | :heavy_check_mark: | :heavy_check_mark: |
  | Smooth Overlap of Atomic Positions (SOAP)     | :heavy_check_mark: | :heavy_check_mark: |
+ | Magnetic Smooth Overlap of Atomic Positions (SOMA) | :heavy_check_mark: | :x: |
  | Many-body Tensor Representation (MBTR)        | :heavy_check_mark: | :heavy_check_mark: |
  | Local Many-body Tensor Representation (LMBTR) | :heavy_check_mark: | :heavy_check_mark: |
  | Valle-Oganov descriptor                       | :heavy_check_mark: | :heavy_check_mark: |
