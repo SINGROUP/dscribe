@@ -553,14 +553,15 @@ class LMBTR(DescriptorLocal):
         if self.weighting is not None:
             weighting_function = self.weighting["function"]
             if weighting_function == "exponential" or weighting_function == "exp":
-                scale = self.weighting["scale"]
+                scale = self.weighting.get("scale")
                 threshold = self.weighting["threshold"]
+                if scale is None:
+                    scale = -math.log(threshold) / self.weighting["r_cut"]
                 if scale != 0:
                     radial_cutoff = -math.log(threshold) / scale
-                parameters = {
-                    b"scale": self.weighting["scale"],
-                    b"threshold": self.weighting["threshold"],
-                }
+                parameters = {b"scale": scale, b"threshold": threshold}
+            elif weighting_function == "inverse_square":
+                radial_cutoff = self.weighting["r_cut"]
         else:
             weighting_function = "unity"
 
@@ -601,6 +602,17 @@ class LMBTR(DescriptorLocal):
                 (n_atoms_new, n_atoms_ext), sys.float_info.max
             )  # The non-neighbor values are treated as "infinitely far".
             dmat_dense[dmat.row, dmat.col] = dmat.data
+            # A center given as a position has the atomic number 0. An atom at
+            # that position would get the weight 1/0.
+            ghosts = new_system.get_atomic_numbers() == 0
+            if (
+                weighting_function == "inverse_square"
+                and (dmat_dense[ghosts] == 0).any()
+            ):
+                raise ValueError(
+                    "A center position coincides with an atom, so the inverse_square "
+                    "weighting is infinite. Give the atom index as the center."
+                )
         else:
             dmat_dense = scipy.spatial.distance.cdist(new_pos, ext_pos)
             adj_list = np.tile(np.arange(n_atoms_ext), (n_atoms_new, 1))
@@ -667,11 +679,20 @@ class LMBTR(DescriptorLocal):
         if self.weighting is not None:
             weighting_function = self.weighting["function"]
             if weighting_function == "exponential" or weighting_function == "exp":
-                scale = self.weighting["scale"]
+                scale = self.weighting.get("scale")
                 threshold = self.weighting["threshold"]
+                if scale is None:
+                    scale = -0.5 * math.log(threshold) / self.weighting["r_cut"]
                 if scale != 0:
                     radial_cutoff = -0.5 * math.log(threshold) / scale
                 parameters = {b"scale": scale, b"threshold": threshold}
+            elif weighting_function == "smooth_cutoff":
+                parameters = {
+                    b"sharpness": self.weighting.get("sharpness", 2),
+                    b"cutoff": self.weighting["r_cut"],
+                }
+                # Two neighbors of one atom can be 2 * r_cut apart.
+                radial_cutoff = 2 * self.weighting["r_cut"]
         else:
             weighting_function = "unity"
 
