@@ -570,6 +570,10 @@ inline double MBTR::k3WeightSmooth(const int &i, const int &j, const int &k, con
 {
     double dist1 = distances[i][j];
     double dist2 = distances[j][k];
+    // The polynomial grows again beyond the cutoff
+    if (dist1 > cutoff || dist2 > cutoff) {
+        return 0;
+    }
     double f_ij = 1 + sharpness* pow((dist1/cutoff), (sharpness+1)) - (sharpness+1)* pow((dist1/cutoff), sharpness);
     double f_jk = 1 + sharpness* pow((dist2/cutoff), (sharpness+1)) - (sharpness+1)* pow((dist2/cutoff), sharpness);
 
@@ -625,6 +629,8 @@ vector<map<string, vector<double>>> MBTR::getK2Local(const vector<int> &indices,
                 }
             } else if (weightFunc == "unity") {
                 weight = k2WeightUnity(i, j, distances);
+            } else if (weightFunc == "inverse_square") {
+                weight = k2WeightSquare(i, j, distances);
             } else {
                 throw invalid_argument("Invalid weighting function.");
             }
@@ -711,6 +717,8 @@ vector<map<string, vector<double>>> MBTR::getK3Local(const vector<int> &indices,
                         }
                     } else if (weightFunc == "unity") {
                         weight = k3WeightUnity(i, j, k, distances);
+                    } else if (weightFunc == "smooth_cutoff") {
+                        weight = k3WeightSmooth(i, j, k, distances, parameters.at("sharpness"), parameters.at("cutoff"));
                     } else {
                         throw invalid_argument("Invalid weighting function.");
                     }
@@ -775,6 +783,8 @@ vector<map<string, vector<double>>> MBTR::getK3Local(const vector<int> &indices,
                             }
                         } else if (weightFunc == "unity") {
                             weight = k3WeightUnity(j, i, k, distances);
+                        } else if (weightFunc == "smooth_cutoff") {
+                            weight = k3WeightSmooth(j, i, k, distances, parameters.at("sharpness"), parameters.at("cutoff"));
                         } else {
                             throw invalid_argument("Invalid weighting function.");
                         }
